@@ -804,13 +804,23 @@ ensure schlabber_gps
 ${ESC}` },
       einstellen: { title: 'Settings', md: `## What players see
 
+<p class="shot"><img src="img/gps/en/linie.jpg" alt="The GPS line on the road" loading="lazy"></p>
+
 With a waypoint set, the line sits on your own lane. It turns yellow and red before corners you are too fast for. Off the line, it curves back to the route. Driving the wrong way, it leads you around the block instead of a U turn (\`Detour\`). It fades out while standing still.
+
+<p class="shot"><img src="img/gps/en/kurve.jpg" alt="The line turns yellow and red before a corner" loading="lazy"></p>
 
 Before turns a hint with arrow and distance appears at the minimap (\`Hints\`, \`HintDistance\`). No command, no key.
 
 ## /gpsadmin
 
 \`/gpsadmin\` (\`Config.AdminCommand\`, ace \`Config.AdminAce\`) opens the settings. Best used in a car with a waypoint, every change shows on the road instantly. Saved values apply to everyone and override \`config.lua\`, **Reset** restores it.
+
+!!> \`/gpsadmin\` only works for admins. The permission comes from \`Config.AdminAce\` (default \`command.schlabber\`), see [Permissions for admins](#/start/rechte).
+
+<p class="shot"><img src="img/gps/en/admin.jpg" alt="The /gpsadmin menu" loading="lazy"></p>
+
+<p class="shot"><img src="img/gps/en/farben.jpg" alt="Colours and corners in /gpsadmin" loading="lazy"></p>
 
 ## Troubleshooting
 
@@ -820,6 +830,8 @@ Before turns a hint with arrow and distance appears at the minimap (\`Hints\`, \
 | Wrong lane on multi lane roads | toggle \`RightLane\` |
 | Slightly off the lane | \`LaneShift\`: plus right, minus left |
 | Turns red too early | raise \`CornerGrip\` and \`BrakePower\` |
+
+<p class="shot"><img src="img/gps/en/spieler.jpg" alt="Own settings in the HUD" loading="lazy"></p>
 
 With the [HUD](#/hud/bedienung) every player can pick colors, length and width within the server's limits.` },
       exports: { title: 'Exports', md: `## Client

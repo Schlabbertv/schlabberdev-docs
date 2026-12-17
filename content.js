@@ -1020,13 +1020,23 @@ ${ESCROW_NOTE}`
           id: 'einstellen', title: 'Einstellen',
           md: `## Was Spieler sehen
 
+<p class="shot"><img src="img/gps/de/linie.jpg" alt="Die GPS Linie liegt auf der Straße" loading="lazy"></p>
+
 Sobald im Auto ein Wegpunkt gesetzt ist, liegt die Linie auf der eigenen Spur. Vor Kurven wird sie gelb und rot, wenn man zu schnell ist. Wer danebenfährt, den führt sie im Bogen zurück. Wer falsch herum fährt, muss nicht wenden: Die Linie führt nach vorne über die nächsten Straßen zurück (\`Detour\`). Im Stand blendet sie aus.
+
+<p class="shot"><img src="img/gps/de/kurve.jpg" alt="Vor der Kurve wird die Linie gelb und rot" loading="lazy"></p>
 
 Vor Abzweigungen erscheint an der Minimap ein Hinweis mit Pfeil und Entfernung (\`Hints\`, \`HintDistance\`). Spieler brauchen keinen Befehl und keine Taste.
 
 ## /gpsadmin
 
 \`/gpsadmin\` (\`Config.AdminCommand\`, Recht aus \`Config.AdminAce\`) öffnet die Verwaltung. Am besten im Auto mit Wegpunkt, dann siehst du jede Änderung sofort auf der Straße. Gespeicherte Werte gelten für alle und gehen der \`config.lua\` vor. **Zurücksetzen** holt die \`config.lua\` zurück.
+
+!!> \`/gpsadmin\` geht nur als Admin. Das Recht kommt aus \`Config.AdminAce\` (Standard \`command.schlabber\`), siehe [Rechte für Admins](#/start/rechte).
+
+<p class="shot"><img src="img/gps/de/admin.jpg" alt="Das Menü /gpsadmin" loading="lazy"></p>
+
+<p class="shot"><img src="img/gps/de/farben.jpg" alt="Farben und Kurven in /gpsadmin" loading="lazy"></p>
 
 ## Probleme
 
@@ -1036,6 +1046,8 @@ Vor Abzweigungen erscheint an der Minimap ein Hinweis mit Pfeil und Entfernung (
 | Linie liegt auf mehrspurigen Straßen in der falschen Spur | \`RightLane\` umschalten |
 | Linie liegt etwas neben der Spur | \`LaneShift\`: plus nach rechts, minus nach links |
 | Linie wird zu früh rot | \`CornerGrip\` und \`BrakePower\` erhöhen |
+
+<p class="shot"><img src="img/gps/de/spieler.jpg" alt="Eigene Einstellungen im HUD" loading="lazy"></p>
 
 Mit dem [HUD](#/hud/bedienung) kann jeder Spieler Farben, Länge und Breite selbst wählen, innerhalb der Grenzen des Servers.`
         },

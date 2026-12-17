@@ -1,0 +1,212 @@
+// Integrationen und Fehlerbehebung für jedes Script (DE + EN).
+// Grüner Punkt = auf unserem Testserver im Einsatz, grauer Punkt = wird unterstützt.
+// Muss nach content.js und content-en.js geladen werden.
+(function () {
+  const D = window.DOCS;
+  const TESTED = ['es_extended', 'oxmysql', 'ox_lib', 'ox_inventory', 'ox_target', 'esx_notify', 'schlabber_hud', 'mHud',
+    'visn_are', 'emergencydispatch', 'codem-bank', 'codem-billing', 'esx_banking', 'esx_addonaccount', 'esx_society',
+    'RxGarages', 'Renewed-Vehiclekeys', 'x-fuel', 'pma-voice', 'schlabber_minigames', 'schlabber_core', 'OneSync'];
+
+  const S = {
+    inventory: ['Inventar', 'Inventory', ['ox_inventory', 'qs-inventory', 'codem-inventory', 'core_inventory', 'origen_inventory', 'tgiann-inventory', 'esx_inventory']],
+    bank: ['Bank und Firmenkonten', 'Bank and society accounts', ['codem-bank', 'Renewed-Banking', 'okokBanking', 'qs-banking', 'wasabi_banking', 'tgg-banking', 'fd_banking', 'kartik-banking', 'tgiann-bank', 'esx_addonaccount']],
+    billing: ['Rechnungen', 'Billing', ['codem-billing', 'okokBilling', 'billing_ui', 'cs_billing', 'esx_billing', 'Eigene Rechnung|Built in']],
+    dispatch: ['Dispatch', 'Dispatch', ['emergencydispatch', 'cd_dispatch3d', 'cd_dispatch', 'ps-dispatch', 'qs-dispatch', 'rcore_dispatch', 'core_dispatch', 'tk_dispatch', 'origen_police', 'linden_outlawalert', 'lb-tablet', 'Eigene Meldung|Built in']],
+    police: ['Polizei', 'Police', ['esx_policejob', 'wasabi_police_v2', 'wasabi_police']],
+    medic: ['Medic', 'Medic', ['visn_are', 'wasabi_ambulance_v2', 'wasabi_ambulance', 'osp_ambulance', 'ars_ambulancejob', 'esx_ambulancejob']],
+    garage: ['Garagen', 'Garages', ['RxGarages', 'jg-advancedgarages', 'cd_garage', 'okokGarage', 'esx_garage']],
+    keys: ['Fahrzeugschlüssel', 'Vehicle keys', ['Renewed-Vehiclekeys', 'qs-vehiclekeys', 'wasabi_carlock', 'MrNewbVehicleKeys', 'jg-vehiclekeys', 'cd_garage', 'okokGarage']],
+    fuel: ['Tank', 'Fuel', ['x-fuel', 'LegacyFuel', 'ox_fuel', 'cdn-fuel', 'ps-fuel', 'okokGasStation', 'qs-fuelstations']],
+    notify: ['Meldungen', 'Notifications', ['schlabber_hud', 'esx_notify', 'okokNotify', 'wasabi_notify', 'brutal_notify', 'r_notify', 'mythic_notify', 'pNotify', 't-notify', 'lation_ui', 'ox_lib']],
+    target: ['Target', 'Target', ['ox_target', 'qb-target', 'Taste E|Key E']],
+    minigame: ['Minispiele', 'Minigames', ['schlabber_minigames', 'eye_minigames', 'bl_ui', 'ps-ui', 'ps_lib', 'qb-minigames', 'rm_minigames', 'nn_minigames', 'fa_minigames', 'glow_minigames', 't3_lockpick', 'ox_lib']],
+    voice: ['Voice', 'Voice', ['pma-voice', 'saltychat', 'yaca-voice']],
+    hud: ['Anderes HUD', 'Other HUD', ['mHud']]
+  };
+
+  // req: [name, de, en]
+  const R = {
+    es: ['es_extended', 'ESX Legacy, getestet mit 1.16.4', 'ESX Legacy, tested with 1.16.4'],
+    sql: ['oxmysql', 'Datenbank', 'Database'],
+    lib: ['ox_lib', 'Pflicht', 'Required'],
+    oxinv: ['ox_inventory', 'Pflicht', 'Required'],
+    one: ['OneSync', 'muss an sein', 'must be on'],
+    soc: ['esx_society', 'Firmen', 'Societies'],
+    acc: ['esx_addonaccount', 'Firmenkonten', 'Society accounts'],
+    core: ['schlabber_core', 'optional, gratis', 'optional, free']
+  };
+
+  const X = {
+    core: { req: ['es', 'sql'], art: '5181', sys: Object.keys(S).filter(k => k !== 'voice' && k !== 'hud'),
+      noteDe: 'Im Core wählst du unter **Globale Systeme** einmal aus, was dein Server nutzt. Alle Scripts übernehmen das.',
+      noteEn: 'In the core you pick once under **Global systems** what your server uses. Every script takes it over.' },
+    atm: { req: ['es', 'one', 'core'], art: '5181', sys: ['inventory', 'notify', 'target', 'dispatch', 'police', 'medic', 'minigame'], extra: [['esx_banking', 'Banksperre während des Raubs', 'Bank lock during the robbery']] },
+    autohaus: { req: ['es', 'lib', 'sql', 'soc', 'acc', 'core'], sys: ['inventory', 'bank', 'billing', 'garage', 'keys', 'fuel', 'notify'] },
+    casino: { req: ['es', 'lib', 'sql', 'core'], sys: ['inventory', 'bank', 'notify', 'target'] },
+    hud: { req: ['es', 'sql', 'one'], sys: ['voice', 'fuel', 'hud'] },
+    backpack: { req: ['es', 'sql', 'oxinv', 'one', 'core'], art: '6116', sys: ['notify', 'target'] },
+    gps: { req: [], standalone: true, sys: ['hud'] },
+    minigames: { req: [], standalone: true, sys: [] },
+    dealer: { req: ['es', 'sql', 'oxinv', 'one', 'core'], art: '6116', sys: ['notify', 'target'], extra: [['robberies_creator', 'Beute aus Raubüberfällen', 'Loot from robberies']] }
+  };
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const item = (n, lang, note) => {
+    const [de, en] = n.split('|'); const name = lang === 'en' && en ? en : de;
+    const ok = TESTED.includes(de);
+    return `<li class="${ok ? 'ok' : ''}"><span class="d"></span><code>${esc(name)}</code>${note ? `<small>${esc(note)}</small>` : ''}</li>`;
+  };
+
+  function integ(id, lang) {
+    const x = X[id], en = lang === 'en';
+    let o = '';
+    o += `<p class="integ-legend"><span><i class="d ok"></i>${en ? 'Running on our test server' : 'Läuft auf unserem Testserver'}</span><span><i class="d"></i>${en ? 'Supported' : 'Wird unterstützt'}</span></p>\n\n`;
+    o += `## ${en ? 'Requirements' : 'Voraussetzungen'}\n\n`;
+    if (x.standalone) {
+      o += (en ? 'None. The script runs on its own, without a framework and without a database.' : 'Keine. Das Script läuft für sich, ohne Framework und ohne Datenbank.') + '\n\n';
+    } else {
+      let l = x.req.map(k => item(R[k][0], lang, en ? R[k][2] : R[k][1])).join('');
+      if (x.art) l += `<li class="ok"><span class="d"></span><code>Server Build ${x.art}+</code><small>${en ? 'artifact' : 'Artifact'}</small></li>`;
+      o += `<div class="integ"><ul>${l}</ul></div>\n\n`;
+    }
+    if (x.sys.length || x.extra) {
+      o += `## ${en ? 'Integrations' : 'Integrationen'}\n\n`;
+      o += (en ? 'The script finds these on its own. If several are running, pick yours in the config or in Schlabber_Core under Global systems.'
+              : 'Das Script erkennt sie von selbst. Laufen mehrere, stellst du deins in der Config oder in Schlabber_Core unter Globale Systeme ein.') + '\n\n';
+      let h = '';
+      x.sys.forEach(k => { const c = S[k]; h += `<div class="ig"><h4>${en ? c[1] : c[0]}</h4><ul>${c[2].map(n => item(n, lang)).join('')}</ul></div>`; });
+      if (x.extra) h += `<div class="ig"><h4>${en ? 'Also' : 'Außerdem'}</h4><ul>${x.extra.map(e => item(e[0], lang, en ? e[2] : e[1])).join('')}</ul></div>`;
+      o += `<div class="integ grid">${h}</div>\n\n`;
+    }
+    if (x.noteDe) o += '!> ' + (en ? x.noteEn : x.noteDe) + '\n\n';
+    o += en ? 'Your system is missing? Open a ticket in our Discord. We often add a bridge within a few days.'
+            : 'Dein System fehlt? Mach ein Ticket in unserem Discord auf. Oft bauen wir die Anbindung in ein paar Tagen ein.';
+    return o;
+  }
+
+  // Fehlerbehebung: [Problem, Lösung] je Sprache
+  const COMMON = {
+    de: [
+      ['Script startet nicht, in der Konsole steht etwas von Escrow oder „You lack the required entitlement“', 'Das Script gehört nicht zum Lizenzschlüssel deines Servers. Prüfe im [Cfx Portal](https://portal.cfx.re), ob das Script auf dem Account liegt, zu dem der `sv_licenseKey` gehört. Danach den Server komplett neu starten. Mehr dazu unter [Script startet nicht](#/start/escrow).'],
+      ['„Failed to verify protected resource“', 'Beim Hochladen fehlt die versteckte Datei `.fxap`. Lade den Ordner noch einmal komplett hoch, am besten als ZIP und erst auf dem Server entpacken.'],
+      ['„Could not find dependency …“ beim Start', 'Eine Voraussetzung fehlt oder startet später. Trag in der `server.cfg` alle Voraussetzungen von oben **vor** dem Script ein.'],
+    ],
+    en: [
+      ['Script does not start, the console mentions escrow or “You lack the required entitlement”', 'The script does not belong to your server key. Check in the [Cfx Portal](https://portal.cfx.re) that the script sits on the account that owns your `sv_licenseKey`. Then restart the whole server. More under [Script does not start](#/start/escrow).'],
+      ['“Failed to verify protected resource”', 'The hidden `.fxap` file is missing after the upload. Upload the whole folder again, best as a ZIP that you unpack on the server.'],
+      ['“Could not find dependency …” on start', 'A requirement is missing or starts later. Put every requirement from above **before** the script in your `server.cfg`.'],
+    ]
+  };
+  const ONESYNC = {
+    de: ['„OneSync is required“ oder das Script lädt nur halb', 'OneSync ist aus. In txAdmin unter Einstellungen, FXServer, OneSync auf **On** stellen, oder `set onesync on` in die Startzeile.'],
+    en: ['“OneSync is required” or the script only half loads', 'OneSync is off. Turn it **On** in txAdmin under Settings, FXServer, OneSync, or add `set onesync on` to your start line.']
+  };
+  const ART = b => ({
+    de: [`„Server build ${b} or higher required“`, `Dein Artifact ist zu alt. Lade ein neues FXServer Artifact (mindestens ${b}) und ersetze den Ordner. Deine \`server-data\` bleibt wie sie ist.`],
+    en: [`“Server build ${b} or higher required”`, `Your artifact is too old. Download a newer FXServer artifact (at least ${b}) and replace the folder. Your \`server-data\` stays as it is.`]
+  });
+  const PERM = cmd => ({
+    de: [`\`${cmd}\` macht nichts oder sagt „Keine Rechte“`, `Das geht nur als Admin. Gib dir das Recht in der \`server.cfg\`, zum Beispiel \`add_ace group.admin command.schlabber allow\` und \`add_principal identifier.license:DEINE_LIZENZ group.admin\`. Danach neu verbinden. Siehe [Rechte für Admins](#/start/rechte).`],
+    en: [`\`${cmd}\` does nothing or says “No permission”`, `This only works for admins. Give yourself the permission in \`server.cfg\`, for example \`add_ace group.admin command.schlabber allow\` and \`add_principal identifier.license:YOUR_LICENSE group.admin\`. Then reconnect. See [Permissions for admins](#/start/rechte).`]
+  });
+  const NOTIFY = {
+    de: ['Meldungen erscheinen nicht oder im falschen Stil', 'Das falsche Meldungssystem ist gewählt. Stell es in der Config bei `Notify` fest ein oder wähle es in Schlabber_Core unter Globale Systeme.'],
+    en: ['Notifications do not show or look wrong', 'The wrong notification system is picked. Set it in the config under `Notify` or choose it in Schlabber_Core under Global systems.']
+  };
+  const TARGET = {
+    de: ['Kein Auge oder keine Interaktion an Objekten und NPCs', 'ox_target startet nach dem Script oder fehlt. `ensure ox_target` vor das Script setzen. Ohne Target geht es über Tasten. Dafür `Target` in der Config auf `off` stellen (bei Dealer und Rucksäcken `Interact` auf `key`).'],
+    en: ['No eye or no interaction on objects and NPCs', 'ox_target starts after the script or is missing. Put `ensure ox_target` before the script. Without target it works with keys. Set `Target` to `off` in the config (for dealer and backpacks set `Interact` to `key`).']
+  };
+  const HOOK = {
+    de: ['Discord Logs kommen nicht an', 'Prüfe, ob die Webhook Adresse in der `config_server.lua` steht (nicht in der `config.lua`) und ob die Meldungsart im Panel an ist. Im Panel gibt es einen Test Knopf. Kommt dort nichts, wurde der Webhook in Discord gelöscht.'],
+    en: ['Discord logs do not arrive', 'Check that the webhook address is in `config_server.lua` (not `config.lua`) and that the message type is turned on in the panel. The panel has a test button. If nothing arrives there, the webhook was deleted in Discord.']
+  };
+  const UI = {
+    de: ['Menü bleibt leer, schwarz oder alt nach einem Update', 'Im FiveM Client den Cache leeren (`%localappdata%\\FiveM\\FiveM.app\\data\\cache`, Ordner `priv` behalten) und neu verbinden. Auf dem Server den Ordner `cache` löschen und neu starten.'],
+    en: ['Menu stays empty, black or old after an update', 'Clear the FiveM client cache (`%localappdata%\\FiveM\\FiveM.app\\data\\cache`, keep the `priv` folder) and reconnect. On the server delete the `cache` folder and restart.']
+  };
+  const ITEMS = name => ({
+    de: ['Items fehlen oder heißen „undefined“', `Die Items aus der Installation fehlen in \`ox_inventory/data/items.lua\`. Dort eintragen, die Bilder nach \`ox_inventory/web/images\` kopieren und ox_inventory neu starten. Siehe [Installation](#/${name}/installation).`],
+    en: ['Items are missing or show “undefined”', `The items from the installation are missing in \`ox_inventory/data/items.lua\`. Add them there, copy the images to \`ox_inventory/web/images\` and restart ox_inventory. See [Installation](#/${name}/installation).`]
+  });
+  const SQL = {
+    de: ['Fehler mit „Table … doesn\'t exist“', 'Das Script legt seine Tabellen beim ersten Start selbst an. Prüfe, ob oxmysql verbunden ist (`mysql_connection_string`) und der Datenbank Nutzer Tabellen anlegen darf. Danach das Script neu starten.'],
+    en: ['Errors with “Table … doesn\'t exist”', 'The script creates its tables on the first start. Check that oxmysql is connected (`mysql_connection_string`) and that the database user may create tables. Then restart the script.']
+  };
+
+  const T = {
+    core: [ART(5181), PERM('/schlabber'), HOOK, UI,
+      { de: ['Ein Script taucht im Panel nicht auf', 'Das Script muss **nach** schlabber_core starten. Steht es davor, einmal das Script neu starten oder die Reihenfolge in der `server.cfg` tauschen.'],
+        en: ['A script does not show in the panel', 'The script has to start **after** schlabber_core. If it starts before, restart the script once or swap the order in `server.cfg`.'] }],
+    atm: [ONESYNC, ART(5181), NOTIFY, TARGET, HOOK,
+      { de: ['Polizei bekommt keine Meldung', 'Den richtigen Dispatch in der Config bei `Dispatch` wählen und die Jobs in `PoliceJobs` prüfen. Es müssen genug Polizisten im Dienst sein, wenn `MinPolice` gesetzt ist.'],
+        en: ['Police get no alert', 'Pick the right dispatch under `Dispatch` in the config and check the jobs in `PoliceJobs`. Enough officers must be on duty if `MinPolice` is set.'] },
+      { de: ['Raub startet nicht, es passiert nichts am Automaten', 'Meist fehlt das Werkzeug (Brecheisen oder Seil) im Inventar oder der Automat hat noch Abklingzeit. Das Minispiel braucht ein laufendes Minispiel Script, sonst nimmt das Script das eigene.'],
+        en: ['Robbery does not start, nothing happens at the ATM', 'Usually the tool (crowbar or rope) is missing in the inventory or the ATM is still on cooldown. The minigame needs a running minigame script, otherwise the built in one is used.'] },
+      { de: ['Bank lässt sich während des Raubs trotzdem nutzen', '`BankLock` muss auf das Banking Script zeigen, das du nutzt (Standard `esx_banking`).'],
+        en: ['Bank can still be used during the robbery', '`BankLock` has to point to the banking script you use (default `esx_banking`).'] }],
+    autohaus: [SQL, NOTIFY, HOOK, UI,
+      { de: ['Gekauftes Auto ist nicht in der Garage', 'Das falsche Garagensystem ist gewählt. `GarageSystem` in der Config setzen oder in Schlabber_Core unter Globale Systeme.'],
+        en: ['Bought car is not in the garage', 'The wrong garage system is picked. Set `GarageSystem` in the config or in Schlabber_Core under Global systems.'] },
+      { de: ['Nach dem Kauf keine Schlüssel', '`KeySystem` auf dein Schlüssel Script stellen (zum Beispiel Renewed-Vehiclekeys).'],
+        en: ['No keys after buying', 'Set `KeySystem` to your key script (for example Renewed-Vehiclekeys).'] },
+      { de: ['Geld landet nicht in der Firmenkasse', 'esx_society und esx_addonaccount müssen **vor** dem Autohaus starten und der Job braucht einen Eintrag in `addon_account` (`society_JOBNAME`).'],
+        en: ['Money does not reach the society account', 'esx_society and esx_addonaccount must start **before** the dealership and the job needs an entry in `addon_account` (`society_JOBNAME`).'] },
+      { de: ['Fahrzeugfotos fehlen im Katalog', 'Im Admin Menü unter Fahrzeuge das Fotostudio öffnen und fehlende Fotos machen lassen.'],
+        en: ['Vehicle photos are missing in the catalogue', 'Open the photo studio in the admin menu under vehicles and let it take the missing photos.'] }],
+    casino: [SQL, NOTIFY, TARGET, UI,
+      { de: ['Chips lassen sich nicht kaufen oder auszahlen', 'Prüfe `Config.ChipPayFrom` und `Config.ChipPayoutTo` (Bar oder Bank) und ob `InventorySystem` auf dein Inventar zeigt.'],
+        en: ['Chips cannot be bought or cashed out', 'Check `Config.ChipPayFrom` and `Config.ChipPayoutTo` (cash or bank) and that `InventorySystem` points to your inventory.'] },
+      { de: ['Spieltische fehlen im Casino', 'Das Diamond Casino Interieur muss geladen sein. Lass `Config.LoadInterior` an, außer eine Map oder bob74_ipl lädt es schon. Mit einer eigenen Map die Positionen im Admin Menü neu setzen.'],
+        en: ['Game tables are missing in the casino', 'The Diamond Casino interior has to be loaded. Keep `Config.LoadInterior` on unless a map or bob74_ipl already loads it. With a custom map set the positions again in the admin menu.'] }],
+    hud: [ONESYNC, UI,
+      { de: ['Zwei HUDs gleichzeitig zu sehen', 'Läuft mHud, wählt jeder Spieler in `/hudsettings` zwischen HUD 1 und HUD 2. Andere HUDs (zum Beispiel esx_hud) stoppen.'],
+        en: ['Two HUDs at once', 'If mHud runs, every player picks HUD 1 or HUD 2 in `/hudsettings`. Stop other HUDs (for example esx_hud).'] },
+      { de: ['Sprachanzeige bewegt sich nicht', 'Das HUD erkennt pma-voice, SaltyChat und YaCA. Das Voice Script muss vor dem HUD starten.'],
+        en: ['Voice indicator does not move', 'The HUD detects pma-voice, SaltyChat and YaCA. The voice script has to start before the HUD.'] },
+      { de: ['Tankanzeige steht immer auf voll', '`Config.Fuel` auf dein Tank Script stellen oder auf `auto` lassen und das Tank Script vor dem HUD starten.'],
+        en: ['Fuel gauge always shows full', 'Set `Config.Fuel` to your fuel script or leave it on `auto` and start the fuel script before the HUD.'] }],
+    backpack: [ONESYNC, ART(6116), ITEMS('backpack'), NOTIFY, HOOK,
+      { de: ['Rucksack lässt sich nicht öffnen oder Inhalt ist weg', 'Die Datei `schlabber_split.js` aus `install/ox_inventory` wurde nicht eingebaut. Siehe [Installation](#/backpack/installation), danach ox_inventory neu starten.'],
+        en: ['Backpack does not open or contents are gone', 'The file `schlabber_split.js` from `install/ox_inventory` was not added. See [Installation](#/backpack/installation), then restart ox_inventory.'] },
+      { de: ['Rucksack ist nicht am Rücken zu sehen', 'Die Modelle fehlen oder streamen nicht. Prüfe, ob der Ordner `stream` vollständig hochgeladen ist.'],
+        en: ['Backpack is not visible on the back', 'The models are missing or not streaming. Check that the `stream` folder was uploaded completely.'] }],
+    gps: [PERM('/gpsadmin'),
+      { de: ['Keine Linie zu sehen', 'Die Linie gibt es nur im Auto mit gesetztem Wegpunkt und erst ab etwas Tempo. Im Stand blendet sie aus. Prüfe auch, ob der Spieler sie im HUD abgeschaltet hat.'],
+        en: ['No line visible', 'The line only shows in a car with a waypoint set and once you move. It hides when you stand still. Also check that the player did not turn it off in the HUD.'] },
+      { de: ['Linie liegt im Asphalt oder neben der Spur', 'In `/gpsadmin` `Höhe über der Straße` erhöhen oder `Seitlich verschieben` anpassen. Siehe [Einstellen](#/gps/einstellen).'],
+        en: ['Line sinks into the road or sits beside the lane', 'In `/gpsadmin` raise `Height above road` or adjust `Shift sideways`. See [Setup](#/gps/einstellen).'] }, UI],
+    minigames: [
+      { de: ['`exports.schlabber_minigames` gibt es nicht', 'schlabber_minigames muss **vor** deinem Script starten. Der Name des Ordners darf nicht geändert werden.'],
+        en: ['`exports.schlabber_minigames` does not exist', 'schlabber_minigames has to start **before** your script. Do not rename the folder.'] },
+      { de: ['Minispiel öffnet sich, reagiert aber nicht auf Tasten', 'Ein anderes Menü hält noch den Fokus. Schließe offene Menüs vor dem Aufruf oder ruf das Spiel erst nach `SetNuiFocus(false, false)` auf.'],
+        en: ['Minigame opens but ignores keys', 'Another menu still holds the focus. Close open menus first or start the game after `SetNuiFocus(false, false)`.'] }, UI],
+    dealer: [ONESYNC, ART(6116), ITEMS('dealer'), NOTIFY, TARGET, HOOK,
+      { de: ['Dealer ist nicht zu finden', 'Das ist Absicht: Er steht nie auf der Karte und zieht alle `Config.MoveEvery` Minuten um. Admins sehen alle Plätze in `/dealeradmin` und können sich hinteleportieren.'],
+        en: ['Dealer cannot be found', 'That is on purpose: he never shows on the map and moves every `Config.MoveEvery` minutes. Admins see every spot in `/dealeradmin` and can teleport there.'] },
+      PERM('/dealeradmin')]
+  };
+
+  function trouble(id, lang) {
+    const list = (T[id] || []).slice();
+    const x = X[id];
+    const common = x && !x.standalone ? COMMON[lang] : COMMON[lang].slice(0, 2);
+    const rows = common.concat(list.map(e => e[lang]));
+    let o = (lang === 'en' ? 'The most common problems and how to fix them. Always look at the server console first, the first red line usually says what is wrong.'
+                          : 'Die häufigsten Probleme und wie du sie löst. Schau immer zuerst in die Serverkonsole, die erste rote Zeile sagt meist schon, was fehlt.') + '\n\n';
+    rows.forEach(r => { o += `### ${r[0]}\n\n${r[1]}\n\n`; });
+    o += lang === 'en' ? '!> Still stuck? Open a ticket in our Discord and send the red lines from the console.'
+                       : '!> Kommst du nicht weiter? Mach ein Ticket in unserem Discord auf und schick die roten Zeilen aus der Konsole mit.';
+    return o;
+  }
+
+  D.groups.forEach(g => {
+    if (!X[g.id]) return;
+    const at = g.pages.findIndex(p => p.id === 'changelog');
+    const pages = [
+      { id: 'integrationen', title: 'Integrationen', titleEn: 'Integrations', md: integ(g.id, 'de'), en: integ(g.id, 'en') },
+      { id: 'fehlerbehebung', title: 'Fehlerbehebung', titleEn: 'Troubleshooting', md: trouble(g.id, 'de'), en: trouble(g.id, 'en') }
+    ];
+    g.pages.splice(at < 0 ? g.pages.length : at, 0, ...pages);
+  });
+})();

@@ -132,3 +132,18 @@ html[lang=en] .sd-de{display:none}
 .shot span{display:block;padding:10px 8px 4px;color:#a3a3a3;font-size:14px}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:200;cursor:zoom-out;padding:24px}
 .lightbox img{max-width:100%;max-height:100%;border-radius:14px;border:1px solid #333}
+
+/* Integrationen */
+.integ ul{list-style:none;margin:0;padding:0}
+.integ li{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #2c2c2c;font-size:14px}
+.integ li:last-child{border-bottom:0}
+.integ li code{background:none;padding:0;color:#e8e8e8;font-size:13.5px}
+.integ li small{margin-left:auto;color:#8a8a8a;font-size:12.5px;text-align:right}
+.integ>ul{background:#262626;border:1px solid #333;border-radius:20px;margin:14px 0 22px;overflow:hidden}
+.integ.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0 22px}
+.integ .ig{background:#262626;border:1px solid #333;border-radius:20px;overflow:hidden}
+.integ .ig h4{margin:0;padding:12px 14px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#9eff00;border-bottom:1px solid #333}
+.integ .d,.integ-legend .d{width:9px;height:9px;border-radius:50%;background:#555;flex:none;display:inline-block}
+.integ li.ok .d,.integ-legend .d.ok{background:#9eff00;box-shadow:0 0 8px rgba(158,255,0,.7)}
+.integ-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#aaa;margin:6px 0 4px}
+.integ-legend span{display:flex;align-items:center;gap:8px}
