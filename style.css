@@ -127,8 +127,8 @@ html[lang=en] .sd-de{display:none}
 }
 
 /* Screenshots */
-.shot{margin:22px 0;background:#262626;border:1px solid #333;border-radius:20px;padding:8px;overflow:hidden}
-.shot img{display:block;width:100%;height:auto;border-radius:14px;cursor:zoom-in}
+.shot{margin:22px 0;border:1px solid #333;border-radius:20px;overflow:hidden;line-height:0}
+.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
 .shot span{display:block;padding:10px 8px 4px;color:#a3a3a3;font-size:14px}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:200;cursor:zoom-out;padding:24px}
 .lightbox img{max-width:100%;max-height:100%;border-radius:14px;border:1px solid #333}
