@@ -3,7 +3,56 @@
 // Muss nach content.js und content-en.js geladen werden.
 (function () {
   const D = window.DOCS;
+  const ESCROW = '!> Beim Hochladen auf den Server **alle Dateien** übertragen, auch die versteckte `.fxap`. Fehlt sie, startet das Script nicht.';
+  const ESCROW_EN = '!> Upload **all files** to your server, including the hidden `.fxap`. Without it the script does not start.';
   D.groups.push({ id: 'admin', title: 'Admin Menü', titleEn: 'Admin menu', pages: [
+    { id: 'installation', title: 'Installation', titleEn: 'Installation', lead: 'Ränge, Rechte, Akten, Bans und Server Werkzeuge. Alles im Spiel per Klick.', leadEn: 'Ranks, permissions, records, bans and server tools. Everything in game with a click.', md: `1. Ordner \`schlabber_admin\` in \`resources\` legen.
+2. In die \`server.cfg\` eintragen. Die \`add_ace\` Zeilen braucht das Menü, damit es Script Rechte der Ränge vergeben und Resourcen neu starten darf:
+
+\`\`\`cfg
+ensure schlabber_admin
+
+add_ace resource.schlabber_admin command.add_ace allow
+add_ace resource.schlabber_admin command.remove_ace allow
+add_ace resource.schlabber_admin command.add_principal allow
+add_ace resource.schlabber_admin command.remove_principal allow
+add_ace resource.schlabber_admin command.ensure allow
+add_ace resource.schlabber_admin command.start allow
+add_ace resource.schlabber_admin command.stop allow
+add_ace resource.schlabber_admin command.restart allow
+add_ace resource.schlabber_admin command.quit allow
+\`\`\`
+
+3. \`esx_adminmenu\` nicht mehr starten. Seine Bans werden beim ersten Start einmal übernommen.
+4. In der \`config_server.lua\` bei \`Config.Owners\` deine Lizenz eintragen. Das ist dein Notfall Zugang, du bist damit immer der höchste Rang und kannst dich nicht aussperren.
+5. Server starten. Die Tabellen legt das Script selbst an.
+
+!> Deine Lizenz findest du in txAdmin in der Spielerliste oder später im Menü in der Akte unter Kennungen.
+
+${ESCROW}`, en: `1. Put the folder \`schlabber_admin\` into \`resources\`.
+2. Add it to \`server.cfg\`. The menu needs the \`add_ace\` lines to give script permissions to ranks and to restart resources:
+
+\`\`\`cfg
+ensure schlabber_admin
+
+add_ace resource.schlabber_admin command.add_ace allow
+add_ace resource.schlabber_admin command.remove_ace allow
+add_ace resource.schlabber_admin command.add_principal allow
+add_ace resource.schlabber_admin command.remove_principal allow
+add_ace resource.schlabber_admin command.ensure allow
+add_ace resource.schlabber_admin command.start allow
+add_ace resource.schlabber_admin command.stop allow
+add_ace resource.schlabber_admin command.restart allow
+add_ace resource.schlabber_admin command.quit allow
+\`\`\`
+
+3. Stop starting \`esx_adminmenu\`. Its bans are taken over once on the first start.
+4. Put your license into \`Config.Owners\` in \`config_server.lua\`. That is your emergency access, you are always the highest rank and cannot lock yourself out.
+5. Start the server. The script creates its tables on its own.
+
+!> You find your license in the txAdmin player list or later in the menu in the record under identifiers.
+
+${ESCROW_EN}` },
     { id: 'ueberblick', title: 'Überblick', titleEn: 'Overview', md: `## Was es kann
 
 Das Admin Menü ersetzt esx_adminmenu. Alles läuft im Spiel per Klick, auch neue Ränge und Rechte. Geöffnet wird es mit \`/aduty\`. Dabei gehst du in den Admin Dienst und trägst die Kleidung deines Rangs. Bei Dienstende bekommst du deine alte Kleidung zurück.
@@ -77,11 +126,188 @@ Every permission can be turned on and off per rank. Per rank you also set whethe
 
 Warning levels with automatic follow up, ban durations, report categories and view distances are set under Settings.
 
-<p class="shot"><img src="img/admin/en/einstellungen.jpg?v=9" alt="Settings in the admin menu" loading="lazy"></p>` }
+<p class="shot"><img src="img/admin/en/einstellungen.jpg?v=9" alt="Settings in the admin menu" loading="lazy"></p>` },
+    { id: 'spieler', title: 'Spieler, Bans und Reports', titleEn: 'Players, bans and reports', md: `## Spieler und Akte
+
+Unter Spieler siehst du alle, die online sind. Ein Klick öffnet die Akte: Notizen, Verwarnungen, Bans, Kicks, alte Namen und Spielzeit. Über die Suche findest du auch Spieler, die offline sind, nach Name, Discord ID oder Lizenz.
+
+Aus der Akte heraus kannst du je nach Rang teleportieren, wiederbeleben, Inventar ansehen und Items geben, Geld, Job und Zweitjob setzen, den Charakter Editor öffnen und die Handynummer ändern.
+
+## Verwarnungen
+
+Verwarnungen zählen eine Zeit lang (\`warnExpireDays\`). Ab einer bestimmten Zahl folgt automatisch ein Ban, zum Beispiel ab 3 Verwarnungen 24 Stunden. Die Stufen stellst du unter Einstellungen ein.
+
+## Bans
+
+Bans gehen mit Vorlage (Grund und Dauer) oder frei. Wer gebannt ist, sieht beim Verbinden ein Fenster mit Grund, Ende und deinem Discord Link für einen Entbannungsantrag. Bans aus txAdmin werden beim Verbinden mit geprüft.
+
+## Reports
+
+Spieler schreiben einen Report über einen Knopf, zum Beispiel im ESC Menü. Dein Team sieht ihn sofort unter Reports und kann ihn übernehmen und schließen. Kategorien und Wartezeit stellst du unter Einstellungen ein.
+
+## Whitelist
+
+Ist die Whitelist an, kommen nur freigeschaltete Spieler auf den Server. Whitelister schalten neue Spieler im Menü frei.
+
+<p class="shot"><img src="img/admin/de/einstellungen.jpg?v=9" alt="Einstellungen für Verwarnungen und Bans" loading="lazy"></p>`, en: `## Players and records
+
+Under Players you see everyone online. One click opens the record: notes, warnings, bans, kicks, old names and playtime. The search also finds offline players by name, Discord ID or license.
+
+From the record you can, depending on your rank, teleport, revive, view the inventory and give items, set money, job and second job, open the character editor and change the phone number.
+
+## Warnings
+
+Warnings count for a while (\`warnExpireDays\`). From a certain number a ban follows on its own, for example 24 hours from 3 warnings. Set the steps under Settings.
+
+## Bans
+
+Bans work with a template (reason and duration) or freely. Banned players see a window on connect with the reason, the end and your Discord link for an unban request. txAdmin bans are checked on connect too.
+
+## Reports
+
+Players send a report with a button, for example in the pause menu. Your team sees it right away under Reports and can take and close it. Set categories and cooldown under Settings.
+
+## Whitelist
+
+With the whitelist on, only approved players can join. Whitelisters approve new players in the menu.
+
+<p class="shot"><img src="img/admin/en/einstellungen.jpg?v=9" alt="Settings for warnings and bans" loading="lazy"></p>` },
+    { id: 'logs', title: 'Discord Logs', titleEn: 'Discord logs', md: `## Webhooks im Spiel
+
+Unter Logs, Discord Logs trägst du die Webhooks ein, testest sie und entfernst sie wieder. Das Menü zeigt danach nur noch die letzten Zeichen der Adresse. Was du dort speicherst, gilt vor der \`config_server.lua\`.
+
+| Bereich | Was dort landet |
+| --- | --- |
+| \`default\` | Alles, wofür kein eigener Webhook gesetzt ist |
+| \`punish\` | Kicks, Verwarnungen, Bans, Whitelist |
+| \`economy\` | Geld, Firmenkassen, Items |
+| \`vehicles\` | Fahrzeuge spawnen, vergeben, löschen |
+| \`team\` | Ränge, Einstellungen, Admin Dienst |
+| \`actions\` | Wiederbeleben, Teleport, Noclip, Jobs |
+| \`server\` | Ankündigungen, Wetter, Neustart, Reports |
+
+Jede Logart schaltest du dort einzeln an und aus.
+
+## Im Menü ansehen
+
+Der Reiter Verlauf zeigt alle Aktionen im Menü. Pro Rang stellst du ein, ob jemand alle Logs oder nur die eigenen sieht. Die Live Konsole zeigt die Serverkonsole zum Mitlesen, dafür braucht der Rang das Recht \`console_view\`.`, en: `## Webhooks in game
+
+Under Logs, Discord logs you add webhooks, test them and remove them again. Afterwards the menu only shows the last characters of the address. What you save there overrides \`config_server.lua\`.
+
+| Area | What goes there |
+| --- | --- |
+| \`default\` | Everything without its own webhook |
+| \`punish\` | Kicks, warnings, bans, whitelist |
+| \`economy\` | Money, society accounts, items |
+| \`vehicles\` | Spawning, giving and deleting vehicles |
+| \`team\` | Ranks, settings, admin duty |
+| \`actions\` | Revive, teleport, noclip, jobs |
+| \`server\` | Announcements, weather, restart, reports |
+
+Every log type can be turned on and off there.
+
+## View in the menu
+
+The History tab shows every action in the menu. Per rank you set whether someone sees all logs or only their own. The live console lets you read the server console, the rank needs the permission \`console_view\` for it.` },
+    { id: 'konfiguration', title: 'Konfiguration', titleEn: 'Configuration', md: `| Datei | Inhalt |
+| --- | --- |
+| \`config.lua\` | Befehl, Meldungen, Admin Outfit, Startwerte für Ränge und Einstellungen, Fahrzeugliste |
+| \`config_server.lua\` | Notfall Zugang (\`Config.Owners\`) und Webhooks. Bleibt auf dem Server |
+| \`bridge/*.lua\` | Anbindung an Inventar, Bank, Garagen, Handy, Wetter und eigene Systeme |
+| \`locales/*.lua\` | Alle Texte |
+
+Fast alles aus der \`config.lua\` lässt sich im Spiel ändern. Was im Spiel gespeichert ist, gilt vor der Datei.
+
+## Wichtige Werte
+
+| Einstellung | Bedeutung |
+| --- | --- |
+| \`Config.Command\` | Befehl zum Öffnen, Standard \`aduty\` |
+| \`Config.DefaultKey\` | Taste, leer heißt keine. Jeder Spieler kann sie in FiveM selbst belegen |
+| \`Config.UseOutfit\` | Im Dienst die Kleidung des Rangs tragen |
+| \`Config.Settings.discordLink\` | Link im Ban Fenster |
+| \`Config.Settings.serverName\` | Name im Menü, leer nimmt \`sv_projectName\` |
+| \`Config.VehicleImage\` | Woher die Fahrzeugbilder kommen |`, en: `| File | Contents |
+| --- | --- |
+| \`config.lua\` | Command, notifications, admin outfit, start values for ranks and settings, vehicle list |
+| \`config_server.lua\` | Emergency access (\`Config.Owners\`) and webhooks. Stays on the server |
+| \`bridge/*.lua\` | Bridges to inventory, bank, garages, phone, weather and your own systems |
+| \`locales/*.lua\` | All texts |
+
+Almost everything in \`config.lua\` can be changed in game. What is saved in game overrides the file.
+
+## Important values
+
+| Setting | Meaning |
+| --- | --- |
+| \`Config.Command\` | Command to open, default \`aduty\` |
+| \`Config.DefaultKey\` | Key, empty means none. Every player can bind it in FiveM |
+| \`Config.UseOutfit\` | Wear the rank outfit while on duty |
+| \`Config.Settings.discordLink\` | Link in the ban window |
+| \`Config.Settings.serverName\` | Name in the menu, empty uses \`sv_projectName\` |
+| \`Config.VehicleImage\` | Where vehicle pictures come from |` },
+    { id: 'exports', title: 'Exports', titleEn: 'Exports', md: `## Server
+
+\`\`\`lua
+exports.schlabber_admin:IsOnDuty(source) -- true, wenn der Spieler im Admin Dienst ist
+Player(source).state.aduty               -- gleiche Info als Statebag, auch auf dem Client lesbar
+\`\`\`
+
+## Client
+
+\`\`\`lua
+exports.schlabber_admin:Toggle()         -- Menü öffnen oder schließen
+exports.schlabber_admin:OpenReport()     -- Report Fenster für Spieler
+TriggerEvent('schlabber_admin:openReport')
+\`\`\`
+
+## ESC Menü
+
+Läuft ein ESC Menü mit eigenen Aktionen, trägst du dort eine Aktion ein, die \`aduty\` ausführt, und für Spieler einen Knopf, der \`OpenReport\` aufruft.`, en: `## Server
+
+\`\`\`lua
+exports.schlabber_admin:IsOnDuty(source) -- true if the player is on admin duty
+Player(source).state.aduty               -- same info as a statebag, readable on the client too
+\`\`\`
+
+## Client
+
+\`\`\`lua
+exports.schlabber_admin:Toggle()         -- open or close the menu
+exports.schlabber_admin:OpenReport()     -- report window for players
+TriggerEvent('schlabber_admin:openReport')
+\`\`\`
+
+## Pause menu
+
+If your pause menu supports custom actions, add one that runs \`aduty\`, and a button for players that calls \`OpenReport\`.` },
+    { id: 'changelog', title: 'Changelog', titleEn: 'Changelog', md: `## <span class="ver">1.1.0</span> Neues Design und mehr im Spiel
+
+• Neues Menü mit Navigation in Gruppen und Kennzahlen oben.
+• Eigenes Fotostudio für Fahrzeuge, fehlende Fotos per Knopf.
+• Discord Webhooks im Spiel eintragen und testen.
+• Live Konsole zum Mitlesen.
+• Sauberer Server Neustart mit Countdown und Speichern.
+• Rechte pro Rang auch außerhalb vom Dienst nutzbar.
+
+## <span class="ver">1.0.0</span> Erste Version
+
+• Ränge, Rechte, Akte, Bans, Verwarnungen, Reports, Wirtschaft und Server Werkzeuge.`, en: `## <span class="ver">1.1.0</span> New design and more in game
+
+• New menu with grouped navigation and key numbers on top.
+• Own photo studio for vehicles, missing photos with one button.
+• Add and test Discord webhooks in game.
+• Live console to read along.
+• Clean server restart with countdown and saving.
+• Permissions per rank can also work off duty.
+
+## <span class="ver">1.0.0</span> First version
+
+• Ranks, permissions, records, bans, warnings, reports, economy and server tools.` }
   ] });
   const TESTED = ['es_extended', 'oxmysql', 'ox_lib', 'ox_inventory', 'ox_target', 'esx_notify', 'schlabber_hud', 'mHud',
     'visn_are', 'emergencydispatch', 'codem-bank', 'codem-billing', 'esx_banking', 'esx_addonaccount', 'esx_society',
-    'RxGarages', 'Renewed-Vehiclekeys', 'x-fuel', 'pma-voice', 'schlabber_minigames', 'schlabber_core', 'OneSync'];
+    'RxGarages', 'Renewed-Vehiclekeys', 'x-fuel', 'pma-voice', 'schlabber_minigames', 'schlabber_core', 'OneSync', 'roadphone', 'cd_easytime', 'esx_skin', 'txAdmin'];
 
   const S = {
     inventory: ['Inventar', 'Inventory', ['ox_inventory', 'qs-inventory', 'codem-inventory', 'core_inventory', 'origen_inventory', 'tgiann-inventory', 'esx_inventory']],
@@ -97,7 +323,13 @@ Warning levels with automatic follow up, ban durations, report categories and vi
     target: ['Target', 'Target', ['ox_target', 'qb-target', 'Taste E|Key E']],
     minigame: ['Minispiele', 'Minigames', ['schlabber_minigames', 'eye_minigames', 'bl_ui', 'ps-ui', 'ps_lib', 'qb-minigames', 'rm_minigames', 'nn_minigames', 'fa_minigames', 'glow_minigames', 't3_lockpick', 'ox_lib']],
     voice: ['Voice', 'Voice', ['pma-voice', 'saltychat', 'yaca-voice']],
-    hud: ['Anderes HUD', 'Other HUD', ['mHud']]
+    hud: ['Anderes HUD', 'Other HUD', ['mHud']],
+    phone: ['Handy', 'Phone', ['roadphone', 'lb-phone']],
+    weather: ['Wetter und Zeit', 'Weather and time', ['cd_easytime', 'Eingebaut|Built in']],
+    skin: ['Charakter Editor', 'Character editor', ['esx_skin', 'illenium-appearance', 'fivem-appearance']],
+    multijob: ['Zweitjobs', 'Second jobs', ['wasabi_multijob']],
+    admgarage: ['Garagen', 'Garages', ['RxGarages', 'jg-advancedgarages', 'cd_garage', 'okokGarage']],
+    bans: ['Bans', 'Bans', ['txAdmin', 'esx_adminmenu']]
   };
 
   // req: [name, de, en]
@@ -123,6 +355,9 @@ Warning levels with automatic follow up, ban durations, report categories and vi
     backpack: { req: ['es', 'sql', 'oxinv', 'one', 'core'], art: '6116', sys: ['notify', 'target'] },
     gps: { req: [], standalone: true, sys: ['hud'] },
     minigames: { req: [], standalone: true, sys: [] },
+    admin: { req: ['es', 'sql'], sys: ['inventory', 'bank', 'notify', 'medic', 'admgarage', 'keys', 'phone', 'weather', 'skin', 'multijob', 'bans'],
+      noteDe: 'Bei roadphone lässt sich die Handynummer im Menü ändern, bei lb-phone nur ansehen. Bans aus esx_adminmenu werden beim ersten Start übernommen, Bans aus txAdmin beim Verbinden geprüft.',
+      noteEn: 'With roadphone the phone number can be changed in the menu, with lb-phone only viewed. Bans from esx_adminmenu are taken over on the first start, txAdmin bans are checked on connect.' },
     dealer: { req: ['es', 'sql', 'oxinv', 'one', 'core'], art: '6116', sys: ['notify', 'target'], extra: [['robberies_creator', 'Beute aus Raubüberfällen', 'Loot from robberies']] }
   };
 
@@ -137,7 +372,8 @@ Warning levels with automatic follow up, ban durations, report categories and vi
     casino: { inventory: 'InventorySystem', bank: 'BankSystem', notify: 'NotifySystem', target: 'Target' },
     backpack: { notify: 'Notify', target: 'Target' },
     dealer: { notify: 'Notify', target: 'Target' },
-    hud: { voice: 'Voice', fuel: 'Fuel' }
+    hud: { voice: 'Voice', fuel: 'Fuel' },
+    admin: { notify: 'NotifySystem' }
   };
   const name = (n, en) => { const [d, e] = n.split('|'); return en && e ? e : d; };
   const status = (ok, en) => `<span class="st${ok ? ' ok' : ''}"><i></i>${ok ? (en ? 'Tested' : 'Getestet') : (en ? 'Supported' : 'Unterstützt')}</span>`;
@@ -277,6 +513,19 @@ Warning levels with automatic follow up, ban durations, report categories and vi
         en: ['`exports.schlabber_minigames` does not exist', 'schlabber_minigames has to start **before** your script. Do not rename the folder.'] },
       { de: ['Minispiel öffnet sich, reagiert aber nicht auf Tasten', 'Ein anderes Menü hält noch den Fokus. Schließe offene Menüs vor dem Aufruf oder ruf das Spiel erst nach `SetNuiFocus(false, false)` auf.'],
         en: ['Minigame opens but ignores keys', 'Another menu still holds the focus. Close open menus first or start the game after `SetNuiFocus(false, false)`.'] }, UI],
+    admin: [SQL, HOOK, UI,
+      { de: ['`/aduty` macht nichts', 'Du hast noch keinen Rang. Trag deine Lizenz in der `config_server.lua` bei `Config.Owners` ein und starte das Script neu. Danach vergibst du Ränge im Spiel unter Team.'],
+        en: ['`/aduty` does nothing', 'You have no rank yet. Put your license into `Config.Owners` in `config_server.lua` and restart the script. Then give ranks in game under Team.'] },
+      { de: ['Script Rechte (ACE) oder Resourcen Neustart gehen nicht', 'Die `add_ace resource.schlabber_admin ...` Zeilen aus der [Installation](#/admin/installation) fehlen in der `server.cfg`.'],
+        en: ['Script permissions (ACE) or resource restarts do not work', 'The `add_ace resource.schlabber_admin ...` lines from the [installation](#/admin/installation) are missing in `server.cfg`.'] },
+      { de: ['Server startet nach „Server neu starten“ nicht wieder', 'Der Neustart beendet den Server, txAdmin startet ihn danach neu. Ohne txAdmin musst du ihn selbst starten. Außerdem braucht es `add_ace resource.schlabber_admin command.quit allow`.'],
+        en: ['Server does not come back after “Restart server”', 'The restart stops the server, txAdmin starts it again. Without txAdmin you have to start it yourself. It also needs `add_ace resource.schlabber_admin command.quit allow`.'] },
+      { de: ['Fremde Scripts sehen dich nicht als Admin', 'Viele Scripts prüfen nur die ESX Gruppe. Setz beim Rang den Haken „ESX Gruppe admin“ oder vergib das Script Recht (ACE) beim Rang.'],
+        en: ['Other scripts do not see you as admin', 'Many scripts only check the ESX group. Tick “ESX group admin” on the rank or give the script permission (ACE) to the rank.'] },
+      { de: ['Fahrzeugbilder fehlen', 'Unter Fahrzeuge auf „Fehlende Fotos machen“ klicken. Das Menü fotografiert dann nur die Autos ohne Bild.'],
+        en: ['Vehicle pictures are missing', 'Click “Take missing photos” under Vehicles. The menu only photographs cars without a picture.'] },
+      { de: ['Anticheat bannt Admins bei Noclip oder Unsichtbar', 'Gib dem Rang die Ausnahme Rechte deines Anticheats als Script Recht (ACE) und stell sie auf „nur im Dienst“.'],
+        en: ['Anticheat bans admins for noclip or invisible', 'Give the rank your anticheat exception permissions as script permission (ACE) and set them to “on duty only”.'] }],
     dealer: [ONESYNC, ART(6116), ITEMS('dealer'), NOTIFY, TARGET, HOOK,
       { de: ['Dealer ist nicht zu finden', 'Das ist Absicht: Er steht nie auf der Karte und zieht alle `Config.MoveEvery` Minuten um. Admins sehen alle Plätze in `/dealeradmin` und können sich hinteleportieren.'],
         en: ['Dealer cannot be found', 'That is on purpose: he never shows on the map and moves every `Config.MoveEvery` minutes. Admins see every spot in `/dealeradmin` and can teleport there.'] },

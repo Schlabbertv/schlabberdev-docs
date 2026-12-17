@@ -82,9 +82,9 @@
         continue;
       }
       if (/^\d+\. /.test(l)) {
-        const buf = [];
+        const buf = []; const n0 = parseInt(l, 10);
         while (i < lines.length && /^\d+\. /.test(lines[i])) buf.push(lines[i++].replace(/^\d+\. /, ''));
-        out += '<ol>' + buf.map(b => `<li>${inline(b)}</li>`).join('') + '</ol>';
+        out += (n0 > 1 ? `<ol start="${n0}">` : '<ol>') + buf.map(b => `<li>${inline(b)}</li>`).join('') + '</ol>';
         continue;
       }
       if (/^\[\[cards\]\]/.test(l)) {
