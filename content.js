@@ -771,7 +771,9 @@ ${ESCROW_NOTE}`
         },
         {
           id: 'bedienung', title: 'Bedienung',
-          md: `## Befehle
+          md: `<p class="shot"><img src="img/hud/fertig.jpg" alt="Das HUD im Spiel mit Meldungen, Minimap und Tacho" loading="lazy"><span>Das HUD im Spiel mit Meldungen, Minimap und Tacho</span></p>
+
+## Befehle
 
 | Befehl | Wirkung |
 | --- | --- |
@@ -781,6 +783,12 @@ ${ESCROW_NOTE}`
 
 Blinker (Pfeil links und rechts), Warnblinker (Pfeil hoch) und Motor (N) lassen sich in den GTA Einstellungen unter FiveM umlegen.
 
+<p class="shot"><img src="img/hud/editor.jpg" alt="Mit /hud öffnet sich der Editor. Alles lässt sich direkt im Spiel verschieben" loading="lazy"><span>Mit /hud öffnet sich der Editor. Alles lässt sich direkt im Spiel verschieben</span></p>
+
+<p class="shot"><img src="img/hud/element.jpg" alt="Jedes Element hat eigene Einstellungen für Größe, Stil und Farben" loading="lazy"><span>Jedes Element hat eigene Einstellungen für Größe, Stil und Farben</span></p>
+
+<p class="shot"><img src="img/hud/minimap.jpg" alt="Auch die Minimap lässt sich verschieben und in der Form ändern" loading="lazy"><span>Auch die Minimap lässt sich verschieben und in der Form ändern</span></p>
+
 ## Designs, Teilen, Fotomodus
 
 Unter \`/hud\` und **Einstellungen** gibt es fertige Designs (\`Config.Presets\`), einen Code, mit dem Spieler ihr HUD an Freunde weitergeben, und den Fotomodus. Er blendet das ganze HUD aus, der nächste \`/hud\` holt es zurück.
@@ -788,6 +796,8 @@ Unter \`/hud\` und **Einstellungen** gibt es fertige Designs (\`Config.Presets\`
 ## Farben und Schriften
 
 Jeder Spieler wählt in \`/hud\` die Schrift des HUDs oder einzelner Elemente. Im Reiter **Farben** stellt er Knöpfe, Preise, Schrift, Hintergrund und mehr ein, und das gilt für **alle Schlabber.Dev Scripts**. Legale Sachen wie das Autohaus stehen dort einzeln, alles andere nimmt **Allgemein**. Ausschalten: \`Config.PlayerTheme.enabled\`.
+
+<p class="shot"><img src="img/hud/farben.jpg" alt="Im Reiter Farben stellt jeder Spieler seine Farben selbst ein" loading="lazy"><span>Im Reiter Farben stellt jeder Spieler seine Farben selbst ein</span></p>
 
 ## Voice
 

@@ -202,3 +202,8 @@
   window.addEventListener('hashchange', render);
   render();
 })();
+
+document.addEventListener('click', e => {
+  const img = e.target.closest('.shot img');
+  if (img) { const lb = document.createElement('div'); lb.className = 'lightbox'; lb.innerHTML = `<img src="${img.src}" alt="">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb); }
+});

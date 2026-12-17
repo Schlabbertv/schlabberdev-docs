@@ -632,7 +632,9 @@ ensure schlabber_hud
 On a running server, players should reconnect once, because \`esx_hud\` ships its own minimap files.
 
 ${ESC}` },
-      bedienung: { title: 'Usage', md: `## Commands
+      bedienung: { title: 'Usage', md: `<p class="shot"><img src="img/hud/fertig.jpg" alt="The HUD in game with notifications, minimap and speedometer" loading="lazy"><span>The HUD in game with notifications, minimap and speedometer</span></p>
+
+## Commands
 
 | Command | Action |
 | --- | --- |
@@ -642,6 +644,12 @@ ${ESC}` },
 
 Indicators (arrow left and right), hazards (arrow up) and engine (N) can be rebound in the GTA settings under FiveM.
 
+<p class="shot"><img src="img/hud/editor.jpg" alt="Type /hud to open the editor. Move everything right in game" loading="lazy"><span>Type /hud to open the editor. Move everything right in game</span></p>
+
+<p class="shot"><img src="img/hud/element.jpg" alt="Every element has its own settings for size, style and colors" loading="lazy"><span>Every element has its own settings for size, style and colors</span></p>
+
+<p class="shot"><img src="img/hud/minimap.jpg" alt="The minimap can be moved and reshaped too" loading="lazy"><span>The minimap can be moved and reshaped too</span></p>
+
 ## Presets, sharing, photo mode
 
 Under \`/hud\` and **Settings** you find presets (\`Config.Presets\`), a code to share your HUD with friends, and photo mode, which hides the whole HUD until the next \`/hud\`.
@@ -649,6 +657,8 @@ Under \`/hud\` and **Settings** you find presets (\`Config.Presets\`), a code to
 ## Colors and fonts
 
 Every player picks fonts in \`/hud\`. The **Colors** tab sets buttons, prices, text, background and more for **all Schlabber.Dev scripts**. Legal activities like the dealership are listed separately, everything else uses **General**. Turn off with \`Config.PlayerTheme.enabled\`.
+
+<p class="shot"><img src="img/hud/farben.jpg" alt="In the Colors tab every player picks their own colors" loading="lazy"><span>In the Colors tab every player picks their own colors</span></p>
 
 ## Voice
 
