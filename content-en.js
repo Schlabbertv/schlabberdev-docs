@@ -147,9 +147,9 @@ Every script has its own menu that works without Schlabber_Core. The required ac
 
 At the top of the \`/schlabber\` panel you choose inventory, bank, invoices, dispatch, police, EMS, garage, keys, notifications, target and minigames. Every script whose own setting is **Automatic** uses that choice, and the panel lists which scripts do.
 
-<p class="shot"><img src="img/core/en/globale-systeme.jpg" alt="Global systems in the panel" loading="lazy"></p>
+<p class="shot"><img src="img/core/en/globale-systeme.jpg?v=9" alt="Global systems in the panel" loading="lazy"></p>
 
-<p class="shot"><img src="img/core/en/erkennung.jpg" alt="The panel shows what is installed" loading="lazy"></p>
+<p class="shot"><img src="img/core/en/erkennung.jpg?v=9" alt="The panel shows what is installed" loading="lazy"></p>
 
 Without Schlabber_Core every script detects what runs on your server. You can also set it in the script's \`config.lua\`.
 
@@ -241,7 +241,7 @@ Without the ace the command is blocked and does not show up in chat. The table \
 ${ESC}` },
       panel: { title: 'The panel', md: `## Layout
 
-<p class="shot"><img src="img/core/en/autohaus.jpg" alt="The Schlabber_Core panel with the dealership settings" loading="lazy"></p>
+<p class="shot"><img src="img/core/en/autohaus.jpg?v=9" alt="The Schlabber_Core panel with the dealership settings" loading="lazy"></p>
 
 On the left you see every Schlabber script running on your server, on the right its settings grouped by topic, each with a short explanation.
 
@@ -249,7 +249,7 @@ On the left you see every Schlabber script running on your server, on the right 
 • If a script needs a restart, the panel shows a button for it.
 • Item fields open a searchable list with images from your inventory.
 
-<p class="shot"><img src="img/core/en/hud.jpg" alt="Pick with one click in the panel" loading="lazy"></p>
+<p class="shot"><img src="img/core/en/hud.jpg?v=9" alt="Pick with one click in the panel" loading="lazy"></p>
 
 ## Priority
 
@@ -640,7 +640,7 @@ ensure schlabber_hud
 On a running server, players should reconnect once, because \`esx_hud\` ships its own minimap files.
 
 ${ESC}` },
-      bedienung: { title: 'Usage', md: `<p class="shot"><img src="img/hud/en/fertig.jpg" alt="The HUD in game with notifications, minimap and speedometer" loading="lazy"></p>
+      bedienung: { title: 'Usage', md: `<p class="shot"><img src="img/hud/en/fertig.jpg?v=9" alt="The HUD in game with notifications, minimap and speedometer" loading="lazy"></p>
 
 ## Commands
 
@@ -652,11 +652,11 @@ ${ESC}` },
 
 Indicators (arrow left and right), hazards (arrow up) and engine (N) can be rebound in the GTA settings under FiveM.
 
-<p class="shot"><img src="img/hud/en/editor.jpg" alt="Type /hud to open the editor. Move everything right in game" loading="lazy"></p>
+<p class="shot"><img src="img/hud/en/editor.jpg?v=9" alt="Type /hud to open the editor. Move everything right in game" loading="lazy"></p>
 
-<p class="shot"><img src="img/hud/en/element.jpg" alt="Every element has its own settings for size, style and colors" loading="lazy"></p>
+<p class="shot"><img src="img/hud/en/element.jpg?v=9" alt="Every element has its own settings for size, style and colors" loading="lazy"></p>
 
-<p class="shot"><img src="img/hud/en/minimap.jpg" alt="The minimap can be moved and reshaped too" loading="lazy"></p>
+<p class="shot"><img src="img/hud/en/minimap.jpg?v=9" alt="The minimap can be moved and reshaped too" loading="lazy"></p>
 
 ## Presets, sharing, photo mode
 
@@ -666,7 +666,7 @@ Under \`/hud\` and **Settings** you find presets (\`Config.Presets\`), a code to
 
 Every player picks fonts in \`/hud\`. The **Colors** tab sets buttons, prices, text, background and more for **all Schlabber.Dev scripts**. Legal activities like the dealership are listed separately, everything else uses **General**. Turn off with \`Config.PlayerTheme.enabled\`.
 
-<p class="shot"><img src="img/hud/en/farben.jpg" alt="In the Colors tab every player picks their own colors" loading="lazy"></p>
+<p class="shot"><img src="img/hud/en/farben.jpg?v=9" alt="In the Colors tab every player picks their own colors" loading="lazy"></p>
 
 ## Voice
 
@@ -812,11 +812,11 @@ ensure schlabber_gps
 ${ESC}` },
       einstellen: { title: 'Settings', md: `## What players see
 
-<p class="shot"><img src="img/gps/en/linie.jpg" alt="The GPS line on the road" loading="lazy"></p>
+<p class="shot"><img src="img/gps/en/linie.jpg?v=9" alt="The GPS line on the road" loading="lazy"></p>
 
 With a waypoint set, the line sits on your own lane. It turns yellow and red before corners you are too fast for. Off the line, it curves back to the route. Driving the wrong way, it leads you around the block instead of a U turn (\`Detour\`). It fades out while standing still.
 
-<p class="shot"><img src="img/gps/en/kurve.jpg" alt="The line turns yellow and red before a corner" loading="lazy"></p>
+<p class="shot"><img src="img/gps/en/kurve.jpg?v=9" alt="The line turns yellow and red before a corner" loading="lazy"></p>
 
 Before turns a hint with arrow and distance appears at the minimap (\`Hints\`, \`HintDistance\`). No command, no key.
 
@@ -826,9 +826,9 @@ Before turns a hint with arrow and distance appears at the minimap (\`Hints\`, \
 
 !!> \`/gpsadmin\` only works for admins. The permission comes from \`Config.AdminAce\` (default \`command.schlabber\`), see [Permissions for admins](#/start/rechte).
 
-<p class="shot"><img src="img/gps/en/admin.jpg" alt="The /gpsadmin menu" loading="lazy"></p>
+<p class="shot"><img src="img/gps/en/admin.jpg?v=9" alt="The /gpsadmin menu" loading="lazy"></p>
 
-<p class="shot"><img src="img/gps/en/farben.jpg" alt="Colours and corners in /gpsadmin" loading="lazy"></p>
+<p class="shot"><img src="img/gps/en/farben.jpg?v=9" alt="Colours and corners in /gpsadmin" loading="lazy"></p>
 
 ## Troubleshooting
 
@@ -839,7 +839,7 @@ Before turns a hint with arrow and distance appears at the minimap (\`Hints\`, \
 | Slightly off the lane | \`LaneShift\`: plus right, minus left |
 | Turns red too early | raise \`CornerGrip\` and \`BrakePower\` |
 
-<p class="shot"><img src="img/gps/en/spieler.jpg" alt="Own settings in the HUD" loading="lazy"></p>
+<p class="shot"><img src="img/gps/en/spieler.jpg?v=9" alt="Own settings in the HUD" loading="lazy"></p>
 
 With the [HUD](#/hud/bedienung) every player can pick colors, length and width within the server's limits.` },
       exports: { title: 'Exports', md: `## Client

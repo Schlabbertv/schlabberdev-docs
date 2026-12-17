@@ -8,7 +8,7 @@
 
 Das Admin Menü ersetzt esx_adminmenu. Alles läuft im Spiel per Klick, auch neue Ränge und Rechte. Geöffnet wird es mit \`/aduty\`. Dabei gehst du in den Admin Dienst und trägst die Kleidung deines Rangs. Bei Dienstende bekommst du deine alte Kleidung zurück.
 
-<p class="shot"><img src="img/admin/de/wirtschaft.jpg" alt="Wirtschaft im Admin Menü" loading="lazy"></p>
+<p class="shot"><img src="img/admin/de/wirtschaft.jpg?v=9" alt="Wirtschaft im Admin Menü" loading="lazy"></p>
 
 ## Bereiche
 
@@ -16,13 +16,13 @@ Das Admin Menü ersetzt esx_adminmenu. Alles läuft im Spiel per Klick, auch neu
 • **Welt:** Wirtschaft mit Verlauf und Ranglisten, Fahrzeuge mit Bildern, Server Werkzeuge.
 • **Team:** Ränge und Rechte, Logs mit Discord Logs und Live Konsole, Einstellungen.
 
-<p class="shot"><img src="img/admin/de/fahrzeuge.jpg" alt="Fahrzeuge im Admin Menü" loading="lazy"></p>
+<p class="shot"><img src="img/admin/de/fahrzeuge.jpg?v=9" alt="Fahrzeuge im Admin Menü" loading="lazy"></p>
 
 ## Server
 
 Restart ankündigen, Fahrzeuge mit Countdown aufräumen und den Server sauber neu starten. Vor dem Neustart wird alles gespeichert, danach startet txAdmin den Server wieder.
 
-<p class="shot"><img src="img/admin/de/server.jpg" alt="Server Werkzeuge im Admin Menü" loading="lazy"></p>
+<p class="shot"><img src="img/admin/de/server.jpg?v=9" alt="Server Werkzeuge im Admin Menü" loading="lazy"></p>
 
 ## Discord Logs
 
@@ -30,7 +30,7 @@ Webhooks trägst du im Spiel unter Logs, Discord Logs ein. Jede Logart lässt si
 
 The admin menu replaces esx_adminmenu. Everything works in game with a click, including new ranks and permissions. Open it with \`/aduty\`. You go on admin duty and wear the outfit of your rank. When you go off duty you get your own clothes back.
 
-<p class="shot"><img src="img/admin/en/wirtschaft.jpg" alt="Economy in the admin menu" loading="lazy"></p>
+<p class="shot"><img src="img/admin/en/wirtschaft.jpg?v=9" alt="Economy in the admin menu" loading="lazy"></p>
 
 ## Areas
 
@@ -38,13 +38,13 @@ The admin menu replaces esx_adminmenu. Everything works in game with a click, in
 • **World:** economy with history and leaderboards, vehicles with pictures, server tools.
 • **Team:** ranks and permissions, logs with Discord logs and live console, settings.
 
-<p class="shot"><img src="img/admin/en/fahrzeuge.jpg" alt="Vehicles in the admin menu" loading="lazy"></p>
+<p class="shot"><img src="img/admin/en/fahrzeuge.jpg?v=9" alt="Vehicles in the admin menu" loading="lazy"></p>
 
 ## Server
 
 Announce a restart, clean up vehicles with a countdown and restart the server safely. Everything is saved first, then txAdmin starts the server again.
 
-<p class="shot"><img src="img/admin/en/server.jpg" alt="Server tools in the admin menu" loading="lazy"></p>
+<p class="shot"><img src="img/admin/en/server.jpg?v=9" alt="Server tools in the admin menu" loading="lazy"></p>
 
 ## Discord logs
 
@@ -53,7 +53,7 @@ Add webhooks in game under Logs, Discord logs. Every log type can be turned on a
 
 Standard sind Whitelister, Supporter, Moderator, Administrator, Entwickler und Projektleitung. Neue Ränge legst du unter Team, Ränge an. Ein Rang darf nur niedrigere Ränge kicken, bannen oder bearbeiten.
 
-<p class="shot"><img src="img/admin/de/raenge.jpg" alt="Ränge und Rechte im Admin Menü" loading="lazy"></p>
+<p class="shot"><img src="img/admin/de/raenge.jpg?v=9" alt="Ränge und Rechte im Admin Menü" loading="lazy"></p>
 
 ## Rechte
 
@@ -63,11 +63,11 @@ Jedes Recht ist pro Rang einzeln an und aus. Pro Rang stellst du auch ein, ob Ad
 
 Verwarnstufen mit automatischer Folge, Ban Dauern, Report Kategorien und Sichtweiten stellst du unter Einstellungen ein.
 
-<p class="shot"><img src="img/admin/de/einstellungen.jpg" alt="Einstellungen im Admin Menü" loading="lazy"></p>`, en: `## Ranks
+<p class="shot"><img src="img/admin/de/einstellungen.jpg?v=9" alt="Einstellungen im Admin Menü" loading="lazy"></p>`, en: `## Ranks
 
 The defaults are Whitelister, Supporter, Moderator, Administrator, Developer and Project lead. Create new ranks under Team, Ranks. A rank can only kick, ban or edit lower ranks.
 
-<p class="shot"><img src="img/admin/en/raenge.jpg" alt="Ranks and permissions in the admin menu" loading="lazy"></p>
+<p class="shot"><img src="img/admin/en/raenge.jpg?v=9" alt="Ranks and permissions in the admin menu" loading="lazy"></p>
 
 ## Permissions
 
@@ -77,7 +77,7 @@ Every permission can be turned on and off per rank. Per rank you also set whethe
 
 Warning levels with automatic follow up, ban durations, report categories and view distances are set under Settings.
 
-<p class="shot"><img src="img/admin/en/einstellungen.jpg" alt="Settings in the admin menu" loading="lazy"></p>` }
+<p class="shot"><img src="img/admin/en/einstellungen.jpg?v=9" alt="Settings in the admin menu" loading="lazy"></p>` }
   ] });
   const TESTED = ['es_extended', 'oxmysql', 'ox_lib', 'ox_inventory', 'ox_target', 'esx_notify', 'schlabber_hud', 'mHud',
     'visn_are', 'emergencydispatch', 'codem-bank', 'codem-billing', 'esx_banking', 'esx_addonaccount', 'esx_society',

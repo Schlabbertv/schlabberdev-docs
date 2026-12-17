@@ -180,9 +180,9 @@ Jedes Script hat ein eigenes Menü, das auch ohne Schlabber_Core funktioniert. W
 
 Ganz oben im Panel von \`/schlabber\` stehen die Globalen Systeme: Inventar, Bank, Rechnungen, Dispatch, Polizei, Medic, Garage, Schlüssel, Meldungen, Target und Minispiele. Jedes Script, dessen eigene Einstellung auf **Automatisch** steht, nimmt diese Auswahl. Darunter siehst du, welche Scripts sie gerade benutzen.
 
-<p class="shot"><img src="img/core/de/globale-systeme.jpg" alt="Globale Systeme im Panel" loading="lazy"></p>
+<p class="shot"><img src="img/core/de/globale-systeme.jpg?v=9" alt="Globale Systeme im Panel" loading="lazy"></p>
 
-<p class="shot"><img src="img/core/de/erkennung.jpg" alt="Das Panel zeigt, was installiert ist" loading="lazy"></p>
+<p class="shot"><img src="img/core/de/erkennung.jpg?v=9" alt="Das Panel zeigt, was installiert ist" loading="lazy"></p>
 
 Ohne Schlabber_Core erkennt jedes Script selbst, was auf dem Server läuft. Fest einstellen kannst du es in der \`config.lua\` des Scripts.
 
@@ -294,7 +294,7 @@ ${ESCROW_NOTE}`
           id: 'panel', title: 'Das Panel',
           md: `## Aufbau
 
-<p class="shot"><img src="img/core/de/autohaus.jpg" alt="Das Panel von Schlabber_Core mit den Einstellungen des Autohauses" loading="lazy"></p>
+<p class="shot"><img src="img/core/de/autohaus.jpg?v=9" alt="Das Panel von Schlabber_Core mit den Einstellungen des Autohauses" loading="lazy"></p>
 
 Links stehen alle Schlabber Scripts, die auf deinem Server laufen. Rechts ihre Einstellungen, sortiert nach Bereichen. Jede Einstellung hat eine kurze Erklärung.
 
@@ -302,7 +302,7 @@ Links stehen alle Schlabber Scripts, die auf deinem Server laufen. Rechts ihre E
 • Muss ein Script neu starten, zeigt das Panel einen Knopf dafür.
 • Item Felder öffnen eine Liste mit Suche und Bildern aus deinem Inventar. Du musst keine Item Namen kennen.
 
-<p class="shot"><img src="img/core/de/hud.jpg" alt="Auswahl per Klick im Panel" loading="lazy"></p>
+<p class="shot"><img src="img/core/de/hud.jpg?v=9" alt="Auswahl per Klick im Panel" loading="lazy"></p>
 
 ## Vorrang
 
@@ -779,7 +779,7 @@ ${ESCROW_NOTE}`
         },
         {
           id: 'bedienung', title: 'Bedienung',
-          md: `<p class="shot"><img src="img/hud/de/fertig.jpg" alt="Das HUD im Spiel mit Meldungen, Minimap und Tacho" loading="lazy"></p>
+          md: `<p class="shot"><img src="img/hud/de/fertig.jpg?v=9" alt="Das HUD im Spiel mit Meldungen, Minimap und Tacho" loading="lazy"></p>
 
 ## Befehle
 
@@ -791,11 +791,11 @@ ${ESCROW_NOTE}`
 
 Blinker (Pfeil links und rechts), Warnblinker (Pfeil hoch) und Motor (N) lassen sich in den GTA Einstellungen unter FiveM umlegen.
 
-<p class="shot"><img src="img/hud/de/editor.jpg" alt="Mit /hud öffnet sich der Editor. Alles lässt sich direkt im Spiel verschieben" loading="lazy"></p>
+<p class="shot"><img src="img/hud/de/editor.jpg?v=9" alt="Mit /hud öffnet sich der Editor. Alles lässt sich direkt im Spiel verschieben" loading="lazy"></p>
 
-<p class="shot"><img src="img/hud/de/element.jpg" alt="Jedes Element hat eigene Einstellungen für Größe, Stil und Farben" loading="lazy"></p>
+<p class="shot"><img src="img/hud/de/element.jpg?v=9" alt="Jedes Element hat eigene Einstellungen für Größe, Stil und Farben" loading="lazy"></p>
 
-<p class="shot"><img src="img/hud/de/minimap.jpg" alt="Auch die Minimap lässt sich verschieben und in der Form ändern" loading="lazy"></p>
+<p class="shot"><img src="img/hud/de/minimap.jpg?v=9" alt="Auch die Minimap lässt sich verschieben und in der Form ändern" loading="lazy"></p>
 
 ## Designs, Teilen, Fotomodus
 
@@ -805,7 +805,7 @@ Unter \`/hud\` und **Einstellungen** gibt es fertige Designs (\`Config.Presets\`
 
 Jeder Spieler wählt in \`/hud\` die Schrift des HUDs oder einzelner Elemente. Im Reiter **Farben** stellt er Knöpfe, Preise, Schrift, Hintergrund und mehr ein, und das gilt für **alle Schlabber.Dev Scripts**. Legale Sachen wie das Autohaus stehen dort einzeln, alles andere nimmt **Allgemein**. Ausschalten: \`Config.PlayerTheme.enabled\`.
 
-<p class="shot"><img src="img/hud/de/farben.jpg" alt="Im Reiter Farben stellt jeder Spieler seine Farben selbst ein" loading="lazy"></p>
+<p class="shot"><img src="img/hud/de/farben.jpg?v=9" alt="Im Reiter Farben stellt jeder Spieler seine Farben selbst ein" loading="lazy"></p>
 
 ## Voice
 
@@ -1028,11 +1028,11 @@ ${ESCROW_NOTE}`
           id: 'einstellen', title: 'Einstellen',
           md: `## Was Spieler sehen
 
-<p class="shot"><img src="img/gps/de/linie.jpg" alt="Die GPS Linie liegt auf der Straße" loading="lazy"></p>
+<p class="shot"><img src="img/gps/de/linie.jpg?v=9" alt="Die GPS Linie liegt auf der Straße" loading="lazy"></p>
 
 Sobald im Auto ein Wegpunkt gesetzt ist, liegt die Linie auf der eigenen Spur. Vor Kurven wird sie gelb und rot, wenn man zu schnell ist. Wer danebenfährt, den führt sie im Bogen zurück. Wer falsch herum fährt, muss nicht wenden: Die Linie führt nach vorne über die nächsten Straßen zurück (\`Detour\`). Im Stand blendet sie aus.
 
-<p class="shot"><img src="img/gps/de/kurve.jpg" alt="Vor der Kurve wird die Linie gelb und rot" loading="lazy"></p>
+<p class="shot"><img src="img/gps/de/kurve.jpg?v=9" alt="Vor der Kurve wird die Linie gelb und rot" loading="lazy"></p>
 
 Vor Abzweigungen erscheint an der Minimap ein Hinweis mit Pfeil und Entfernung (\`Hints\`, \`HintDistance\`). Spieler brauchen keinen Befehl und keine Taste.
 
@@ -1042,9 +1042,9 @@ Vor Abzweigungen erscheint an der Minimap ein Hinweis mit Pfeil und Entfernung (
 
 !!> \`/gpsadmin\` geht nur als Admin. Das Recht kommt aus \`Config.AdminAce\` (Standard \`command.schlabber\`), siehe [Rechte für Admins](#/start/rechte).
 
-<p class="shot"><img src="img/gps/de/admin.jpg" alt="Das Menü /gpsadmin" loading="lazy"></p>
+<p class="shot"><img src="img/gps/de/admin.jpg?v=9" alt="Das Menü /gpsadmin" loading="lazy"></p>
 
-<p class="shot"><img src="img/gps/de/farben.jpg" alt="Farben und Kurven in /gpsadmin" loading="lazy"></p>
+<p class="shot"><img src="img/gps/de/farben.jpg?v=9" alt="Farben und Kurven in /gpsadmin" loading="lazy"></p>
 
 ## Probleme
 
@@ -1055,7 +1055,7 @@ Vor Abzweigungen erscheint an der Minimap ein Hinweis mit Pfeil und Entfernung (
 | Linie liegt etwas neben der Spur | \`LaneShift\`: plus nach rechts, minus nach links |
 | Linie wird zu früh rot | \`CornerGrip\` und \`BrakePower\` erhöhen |
 
-<p class="shot"><img src="img/gps/de/spieler.jpg" alt="Eigene Einstellungen im HUD" loading="lazy"></p>
+<p class="shot"><img src="img/gps/de/spieler.jpg?v=9" alt="Eigene Einstellungen im HUD" loading="lazy"></p>
 
 Mit dem [HUD](#/hud/bedienung) kann jeder Spieler Farben, Länge und Breite selbst wählen, innerhalb der Grenzen des Servers.`
         },
