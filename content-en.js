@@ -444,6 +444,9 @@ Images are in \`item-images\` and go into \`ox_inventory/web/images\`.` },
 
 ## NPC dealership
 
+<p class="shot"><img src="img/autohaus/en/editor.jpg?v=11" alt="Dealership editor" loading="lazy"></p>
+<p class="shot"><img src="img/autohaus/en/ausstellung.jpg?v=11" alt="Showroom" loading="lazy"></p>
+
 • Place location, salesperson and delivery spots.
 • **3D preview spot** sets where the car stands while viewing. It must be closer than \`Config.PreviewDistance\`.
 • **Test drives** (\`Config.TestDrive\`) happen alone in a separate world.
@@ -452,12 +455,17 @@ Images are in \`item-images\` and go into \`ox_inventory/web/images\`.` },
 
 ## Player dealerships
 
+<p class="shot"><img src="img/autohaus/en/katalog.jpg?v=11" alt="Order vehicles" loading="lazy"></p>
+<p class="shot"><img src="img/autohaus/en/buchhaltung.jpg?v=11" alt="Accounting" loading="lazy"></p>
+
 • Each one runs on its own job with its own account and staff.
 • Up to 10 PCs per dealership, optionally as a real laptop or monitor (\`Config.PcObjects\`).
 • Owner and boss see the books, the boss (\`Config.BossGrade\`) also the account, staff, grades and salaries.
 • **Bring customer:** seller and customer see the same car in 3D and pick the color together.
 
 ## Vehicle catalog
+
+<p class="shot"><img src="img/autohaus/en/modding.jpg?v=11" alt="Modded vehicles" loading="lazy"></p>
 
 • Over 500 GTA vehicles with prices included. \`Config.PriceLevel\`: \`'low'\`, \`'esx'\` or \`'keep'\`.
 • **Add missing GTA vehicles** adds newer cars.
@@ -470,6 +478,8 @@ Images are in \`item-images\` and go into \`ox_inventory/web/images\`.` },
 Factions buy from their own account under **Emergency vehicles**. Liveries, light bars and extras are set per car under **Equipment**. Faction cars go into the faction garage of RX, JG and Codesign, otherwise the built in one (\`Config.FactionGarageSystem\`).` },
       verkauf: { title: 'Sales, financing and trade in', md: `For player run dealerships.
 
+<p class="shot"><img src="img/autohaus/en/verkauf.jpg?v=11" alt="New sale" loading="lazy"></p>
+
 ## Trade in
 
 \`Config.TradeIn\`. The old car must belong to the customer and be parked at the dealership. Ownership changes on payment, then it is in stock as a used car with paint and tuning. You never get more than the price, so no cash is paid out. Set **Trade in parking spots** to define where it must stand.
@@ -479,6 +489,8 @@ Factions buy from their own account under **Emergency vehicles**. Liveries, ligh
 \`Config.Finance\`. Installments are taken from the bank account from handover. Offline players pay on their next visit. After several missed payments owner or boss may repossess the car. With the **Dealership papers** customers see invoices and installments and can pay early.
 
 ## Delivery run
+
+<p class="shot"><img src="img/autohaus/en/lieferfahrt.jpg?v=11" alt="Delivery run" loading="lazy"></p>
 
 \`Config.DeliveryRun\`. Choose **Pick up yourself** when ordering, then start the run under **Stock**. Pickup point and truck spot are set in \`/autohausadmin\`.
 

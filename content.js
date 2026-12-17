@@ -541,6 +541,9 @@ Die Bilder liegen in \`item-images\` und gehören nach \`ox_inventory/web/images
 
 ## NPC Autohaus
 
+<p class="shot"><img src="img/autohaus/de/editor.jpg?v=11" alt="Autohaus Editor" loading="lazy"></p>
+<p class="shot"><img src="img/autohaus/de/ausstellung.jpg?v=11" alt="Ausstellung" loading="lazy"></p>
+
 • Standort, Verkäufer und Auslieferungsplätze setzen.
 • **Platz der 3D Ansicht** bestimmt, wo das Auto beim Ansehen steht. Er muss näher als \`Config.PreviewDistance\` am Verkäufer liegen.
 • **Probefahrt** (\`Config.TestDrive\`): Der Spieler fährt allein in einer eigenen Welt, das Auto gibt es nur bei ihm.
@@ -549,12 +552,17 @@ Die Bilder liegen in \`item-images\` und gehören nach \`ox_inventory/web/images
 
 ## Spielerautohäuser
 
+<p class="shot"><img src="img/autohaus/de/katalog.jpg?v=11" alt="Fahrzeuge bestellen" loading="lazy"></p>
+<p class="shot"><img src="img/autohaus/de/buchhaltung.jpg?v=11" alt="Buchhaltung" loading="lazy"></p>
+
 • Jedes läuft über einen eigenen Job mit eigener Kasse und eigenen Mitarbeitern.
 • Unter **PCs** setzt du bis zu 10 PCs, auf Wunsch als echter Laptop oder Monitor (\`Config.PcObjects\`).
 • Am PC sehen Besitzer und Chef die Buchhaltung, der Chef (\`Config.BossGrade\`) auch Kasse, Mitarbeiter, Ränge und Gehälter.
 • **Kunden dazuholen:** Verkäufer und Kunde sehen in der 3D Ansicht dasselbe Auto und wählen zusammen die Farbe.
 
 ## Fahrzeugkatalog
+
+<p class="shot"><img src="img/autohaus/de/modding.jpg?v=11" alt="Modding Fahrzeuge" loading="lazy"></p>
 
 • Über 500 GTA Fahrzeuge mit Preisen sind dabei. \`Config.PriceLevel\` wählt \`'low'\`, \`'esx'\` oder \`'keep'\`.
 • **Fehlende GTA Fahrzeuge hinzufügen** trägt neuere Autos nach.
@@ -570,6 +578,8 @@ Unter **Einsatzfahrzeuge** kaufen Fraktionen aus ihrer Kasse, sortiert nach Frak
           id: 'verkauf', title: 'Verkauf, Raten und Inzahlungnahme',
           md: `Gilt für Autohäuser, die Spieler führen.
 
+<p class="shot"><img src="img/autohaus/de/verkauf.jpg?v=11" alt="Neuer Verkauf" loading="lazy"></p>
+
 ## Inzahlungnahme
 
 \`Config.TradeIn\`. Das alte Auto muss dem Kunden gehören und beim Autohaus stehen. Es wechselt erst beim Bezahlen den Besitzer und steht danach mit Lack und Tuning als Gebrauchtwagen im Lager. Mehr als den Kaufpreis gibt es nie, es wird also kein Geld ausgezahlt.
@@ -581,6 +591,8 @@ Unter **Stellplätze für die Inzahlungnahme** legst du fest, wo das Auto stehen
 \`Config.Finance\`. Die Raten kommen ab der Übergabe vom Bankkonto. Wer offline ist, zahlt beim nächsten Besuch. Nach mehreren offenen Raten dürfen Besitzer oder Chef das Auto am PC einziehen. Mit den **Autohaus Unterlagen** sieht der Kunde Rechnungen und Raten und kann vorzeitig zahlen.
 
 ## Lieferfahrt
+
+<p class="shot"><img src="img/autohaus/de/lieferfahrt.jpg?v=11" alt="Lieferfahrt" loading="lazy"></p>
 
 \`Config.DeliveryRun\`. Beim Bestellen **Selbst abholen** wählen, dann unter **Lager** die Fahrt starten. Abholpunkt und Platz des Transporters setzt du in \`/autohausadmin\`.
 
