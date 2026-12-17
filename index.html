@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schlabber.Dev Docs</title>
+<meta name="description" content="Anleitungen für alle FiveM Scripts von Schlabber.Dev: Installation, Einrichtung, Exports und Changelog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-pill">
+    <button class="burger" aria-label="Menü" onclick="document.body.classList.toggle('nav-open')"><span></span><span></span><span></span></button>
+    <a class="logo" href="#/"><b>&lt;/&gt;</b> schlabber<span>.dev</span> <em>docs</em></a>
+    <button class="search-btn" onclick="openSearch()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sd-de">Suchen</span><span class="sd-en">Search</span><kbd>Strg K</kbd></button>
+    <nav class="top-links">
+      <div class="lang"><button data-l="de">DE</button><button data-l="en">EN</button></div>
+      <a class="pill ghost" href="https://discord.gg/RxB3f6Wr5X" target="_blank" rel="noopener">Discord</a>
+      <a class="pill" href="https://schlabberdev-webstore.tebex.io" target="_blank" rel="noopener">Shop</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="main"></main>
+  <aside class="toc" id="toc"></aside>
+</div>
+<div class="search" id="search" onclick="if(event.target===this)closeSearch()">
+  <div class="search-box">
+    <input id="q" autocomplete="off" placeholder="Wonach suchst du?">
+    <div id="results"></div>
+  </div>
+</div>
+<script src="content.js"></script>
+<script src="content-en.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
