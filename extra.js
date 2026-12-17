@@ -358,7 +358,8 @@ If your pause menu supports custom actions, add one that runs \`aduty\`, and a b
     admin: { req: ['es', 'sql'], sys: ['inventory', 'bank', 'notify', 'medic', 'admgarage', 'keys', 'phone', 'weather', 'skin', 'multijob', 'bans'],
       noteDe: 'Bei roadphone lässt sich die Handynummer im Menü ändern, bei lb-phone nur ansehen. Bans aus esx_adminmenu werden beim ersten Start übernommen, Bans aus txAdmin beim Verbinden geprüft.',
       noteEn: 'With roadphone the phone number can be changed in the menu, with lb-phone only viewed. Bans from esx_adminmenu are taken over on the first start, txAdmin bans are checked on connect.' },
-    dealer: { req: ['es', 'sql', 'oxinv', 'one', 'core'], art: '6116', sys: ['notify', 'target'], extra: [['robberies_creator', 'Beute aus Raubüberfällen', 'Loot from robberies']] }
+    dealer: { req: ['es', 'sql', 'oxinv', 'one', 'core'], art: '6116', sys: ['notify', 'target'], extra: [['robberies_creator', 'Beute aus Raubüberfällen', 'Loot from robberies']] },
+    sit: { req: ['es', 'sql'], sys: ['notify', 'target'], extra: [['mHud', 'Hinweise (Config.Hints)', 'Hints (Config.Hints)'], ['okokTextUI', 'Hinweise', 'Hints'], ['cd_drawtextui', 'Hinweise', 'Hints'], ['jg-textui', 'Hinweise', 'Hints'], ['esx_textui', 'Hinweise', 'Hints']] }
   };
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -372,6 +373,7 @@ If your pause menu supports custom actions, add one that runs \`aduty\`, and a b
     casino: { inventory: 'InventorySystem', bank: 'BankSystem', notify: 'NotifySystem', target: 'Target' },
     backpack: { notify: 'Notify', target: 'Target' },
     dealer: { notify: 'Notify', target: 'Target' },
+    sit: { notify: 'Notify', target: 'Interact' },
     hud: { voice: 'Voice', fuel: 'Fuel' },
     admin: { notify: 'NotifySystem' }
   };
@@ -529,7 +531,16 @@ If your pause menu supports custom actions, add one that runs \`aduty\`, and a b
     dealer: [ONESYNC, ART(6116), ITEMS('dealer'), NOTIFY, TARGET, HOOK,
       { de: ['Dealer ist nicht zu finden', 'Das ist Absicht: Er steht nie auf der Karte und zieht alle `Config.MoveEvery` Minuten um. Admins sehen alle Plätze in `/dealeradmin` und können sich hinteleportieren.'],
         en: ['Dealer cannot be found', 'That is on purpose: he never shows on the map and moves every `Config.MoveEvery` minutes. Admins see every spot in `/dealeradmin` and can teleport there.'] },
-      PERM('/dealeradmin')]
+      PERM('/dealeradmin')],
+    sit: [SQL, NOTIFY, UI, PERM('/sitzadmin'),
+      { de: ['Hinweis „E zum Hinsetzen“ fehlt', 'Stell \`Config.Hints\` fest auf dein System, zum Beispiel \`esx\` oder \`ox_lib\`. Bei \`auto\` nimmt das Script, was es findet. Eigene Hinweise kommen in die \`custom/client.lua\`.'],
+        en: ['Hint “E to sit” does not show', 'Set \`Config.Hints\` to your system, for example \`esx\` or \`ox_lib\`. With \`auto\` the script takes what it finds. Your own hints go into \`custom/client.lua\`.'] },
+      { de: ['Ein Stuhl oder Sitz in einem Gebäude geht nicht', 'Mit \`/sitzadmin\` das Objekt anklicken und eine Kategorie geben. Trifft der Klick kein Objekt, ist der Sitz Teil des MLOs. Dann einen festen Platz auf die Fläche legen.'],
+        en: ['A chair or a seat inside a building does not work', 'Click the object with \`/sitzadmin\` and give it a category. If the click hits no object, the seat is part of the MLO. Then place a fixed seat on the surface.'] },
+      { de: ['Man sitzt zu hoch, zu tief oder neben dem Stuhl', 'Im Editor beim Modell die Höhe anpassen und mit Probesitzen prüfen. Bei einzelnen Haltungen geht das im Reiter Haltungen.'],
+        en: ['You sit too high, too low or beside the chair', 'Adjust the height for that model in the editor and check it with test sit. For single postures use the postures tab.'] },
+      { de: ['Möbel rutschen oder kippen beim Hinsetzen', 'Das Modell im Editor festhalten, oder \`Config.FreezeAll = true\` für alle.'],
+        en: ['Furniture slides or tips over when sitting', 'Freeze the model in the editor, or set \`Config.FreezeAll = true\` for all of them.'] }]
   };
 
   function trouble(id, lang) {

@@ -47,6 +47,7 @@ Rucksäcke || Anziehen, ablegen, gemeinsam durchsuchen. || #/backpack/installati
 GPS Linie || Die Route liegt direkt auf deiner Spur. || #/gps/installation || Utility
 Minispiele || 70 Minispiele mit einer Zeile Code. || #/minigames/installation || Utility
 Dealer || Dealer, die ständig den Platz wechseln. || #/dealer/installation || Crime
+Schlabber Sit || Sitzen und Liegen auf fast allem. Kostenlos. || #/sit/installation || Gratis
 [[/cards]]
 
 ## Support
@@ -169,6 +170,7 @@ Jedes Script hat ein eigenes Menü, das auch ohne Schlabber_Core funktioniert. W
 | Casino | \`/casinoadmin\` |
 | Dealer | \`/dealeradmin\` |
 | GPS Linie | \`/gpsadmin\` |
+| Schlabber Sit | \`/sitzadmin\` |
 | Alle | \`/schlabber\` mit Schlabber_Core |
 
 !> Ändert jemand einen Wert falsch und das Script läuft nicht mehr, setzt dieser Befehl in der Server Konsole alles auf die \`config.lua\` zurück: \`schlabber_reset schlabber_atmraub\``
@@ -1253,6 +1255,132 @@ ${logs('Dealer', 'Dealer', 'Es gibt Meldungen für Verkäufe, Änderungen an Dea
 • Beute aus Raubüberfällen wandert direkt in die getragene Tasche, auch wenn kein Dealer sie ankauft. Im Spiel unter Allgemein abschaltbar.
 • Weitere Raub Scripts trägst du in \`Config.LootFrom\` ein.
 • Geld und Schwarzgeld bleiben dabei immer in der Hosentasche.`
+        }
+      ]
+    },
+    {
+      id: 'sit', title: 'Schlabber Sit',
+      pages: [
+        {
+          id: 'installation', title: 'Installation',
+          lead: 'Sitzen und Liegen auf fast allem. Kostenlos, mit Platzwahl, Haltungen und Editor im Spiel.',
+          md: `## Voraussetzungen
+
+• \`es_extended\` und \`oxmysql\`
+• Optional: \`ox_target\`, ein HUD oder TextUI für die Hinweise
+
+## Einbau
+
+1. Gratis Paket im [Shop](${SHOP}) holen. Das Script landet in deinem [Cfx Portal](https://portal.cfx.re) unter Granted Assets.
+2. Ordner \`schlabber_sit\` in \`resources\` legen.
+3. In die \`server.cfg\` nach \`oxmysql\` und \`es_extended\` eintragen:
+
+\`\`\`cfg
+ensure schlabber_sit
+\`\`\`
+
+4. Server neu starten. Die Tabelle \`schlabber_sit\` legt das Script beim ersten Start selbst an.
+
+${ESCROW_NOTE}
+
+## Offene Dateien
+
+\`config.lua\`, \`config_poses.lua\`, \`config_seats.lua\`, \`config_server.lua\`, die Sprachdateien in \`locales\` und \`custom/client.lua\` kannst du frei anpassen.`
+        },
+        {
+          id: 'spieler', title: 'Für Spieler',
+          lead: 'So setzen sich deine Spieler hin.',
+          md: `<p class="shot"><img src="img/sit/de/handy.jpg?v=13" alt="Sitzen mit Handy" loading="lazy"></p>
+
+## Hinsetzen
+
+• Zu einem Stuhl, einer Bank, einem Sofa oder Bett gehen und **E** drücken. Mit \`ox_target\` geht es auch über das Auge.
+• Auf Bänken und Sofas wählst du mit **Pfeil links und rechts** den Platz. Ein Marker zeigt, wo du landest.
+• Im Sitzen wechselst du mit Pfeil links und rechts auf den Nachbarplatz, wenn er frei ist.
+• **E** noch einmal und du stehst auf. Bei Schaden steht man von selbst auf (\`Config.StandOnDamage\`).
+
+## Haltung und Aktionen
+
+<p class="shot"><img src="img/sit/de/haltung.jpg?v=13" alt="Haltung wählen" loading="lazy"></p>
+
+• **Pfeil hoch und runter** wechselt die Haltung. Ab Werk gibt es 15 Sitzhaltungen und 3 zum Liegen.
+• **G** schaltet durch Aktionen wie Bier, Kaffee, Essen, Rauchen und Handy. Ein Haltungswechsel beendet die Aktion.
+
+<p class="shot"><img src="img/sit/de/aktion.jpg?v=13" alt="Aktion im Sitzen" loading="lazy"></p>
+
+!> Besetzte Plätze sind gesperrt. Zwei Spieler landen nie auf demselben Platz.`
+        },
+        {
+          id: 'einrichten', title: 'Einrichten',
+          lead: 'Mit /sitzadmin richtest du alles im Spiel ein.',
+          md: `<p class="shot"><img src="img/sit/de/editor.jpg?v=13" alt="Editor im Spiel" loading="lazy"></p>
+
+## Wer darf das?
+
+\`/sitzadmin\` (\`Config.AdminCommand\`) öffnet den Editor. Erlaubt ist er mit dem Recht aus \`Config.AdminAce\` (Standard \`command.schlabber\`) oder für die ESX Gruppen aus \`Config.AdminGroups\` (Standard admin und superadmin).
+
+## Plätze
+
+• Über 150 Möbelmodelle funktionieren schon ab Werk.
+• Im Auswahlmodus klickst du ein beliebiges Objekt an und gibst ihm eine Kategorie wie Stuhl, Bank, Sofa oder Bett. Höhe und Breite rechnet das Script selbst aus, du kannst sie aber anpassen.
+• Mit **Probesitzen** testest du den Platz sofort.
+• Plätze gelten pro Modell. Stellst du einen Stuhl einmal ein, gilt das für alle gleichen Stühle auf der Karte.
+
+## Feste Plätze für MLOs
+
+Manche Sitze in Gebäuden sind kein eigenes Objekt, zum Beispiel Wartebänke in Polizeistationen. Dann klickst du im Auswahlmodus einfach auf die Fläche und legst dort einen festen Platz an. Mit „Weiteren Sitzplatz hinzufügen“ setzt du gleich den nächsten daneben. Solange der Editor offen ist, sitzen halb durchsichtige Figuren auf allen festen Plätzen, damit du die Abstände siehst.
+
+## Festhalten
+
+Leichte Möbel kippen in GTA gern um. Im Editor hältst du ein Modell fest, oder alle auf einmal mit \`Config.FreezeAll\`.
+
+## Haltungen und Einstellungen
+
+Im Reiter Haltungen schaltest du einzelne Haltungen an oder aus und stellst die Höhe ein. Unter Einstellungen findest du Tasten, Abstand der Plätze und mehr. Was du im Spiel speicherst, hat Vorrang vor der \`config.lua\`.
+
+## Discord Logs
+
+Den Webhook trägst du im Editor ein oder in der \`config_server.lua\` bei \`Config.Webhook\`. Welche Meldungen kommen, steht in \`Config.LogEvents\`.
+
+!!> Die Webhook Adresse nie in die \`config.lua\` schreiben. Die bekommen auch die Spieler.`
+        },
+        {
+          id: 'konfiguration', title: 'Konfiguration',
+          md: `<p class="shot"><img src="img/sit/de/config.png?v=13" alt="config.lua" loading="lazy"></p>
+
+| Datei | Inhalt |
+| --- | --- |
+| \`config.lua\` | Sprache, Rechte, Tasten, Abstand, Hinweise, Meldungen, Farbe |
+| \`config_poses.lua\` | Alle Haltungen und Aktionen |
+| \`config_seats.lua\` | Kategorien und die Möbel ab Werk |
+| \`config_server.lua\` | Discord Webhook und Meldungsarten. Bleibt auf dem Server |
+| \`custom/client.lua\` | Eigene Hinweise und Meldungen |
+| \`locales/*.lua\` | Alle Texte |
+
+## Wichtige Werte
+
+| Wert | Standard | Bedeutung |
+| --- | --- | --- |
+| \`Config.Interact\` | \`both\` | \`key\`, \`target\` oder beides |
+| \`Config.Key\` | \`38\` (E) | Taste zum Hinsetzen |
+| \`Config.ActionKey\` | \`47\` (G) | Taste für Aktionen |
+| \`Config.Distance\` | \`1.8\` | Wie nah man am Platz sein muss |
+| \`Config.SeatGap\` | \`0.6\` | Abstand der Plätze auf Bänken und Sofas |
+| \`Config.StandOnDamage\` | \`true\` | Bei Schaden aufstehen |
+| \`Config.FreezeAll\` | \`false\` | Alle Sitzmöbel festhalten |
+| \`Config.Hints\` | \`auto\` | Hinweise über dein HUD oder TextUI |
+| \`Config.Notify\` | \`auto\` | Meldungen über dein Notify |
+
+!> Mit \`setr schlabber_sit_debug 1\` in der Serverkonsole bekommst du zusätzliche Ausgaben zur Fehlersuche.`
+        },
+        {
+          id: 'changelog', title: 'Changelog',
+          md: `## <span class="ver">1.0.0</span> Erste Version
+
+• Sitzen und Liegen auf über 150 Möbeln, Platzwahl auf Bänken und Sofas.
+• 15 Sitzhaltungen, 3 zum Liegen und Aktionen wie Bier, Kaffee oder Rauchen.
+• Editor im Spiel mit Objektwahl per Maus, festen Plätzen für MLOs und Festhalten.
+• Speichert in der Datenbank, die Tabelle legt sich selbst an.`
         }
       ]
     }

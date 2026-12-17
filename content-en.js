@@ -39,6 +39,7 @@ Backpacks || Wear, drop and search together. || #/backpack/installation || Utili
 GPS Line || The route sits right on your lane. || #/gps/installation || Utility
 Minigames || 70 minigames with one line of code. || #/minigames/installation || Utility
 Dealer || Dealers who keep moving around. || #/dealer/installation || Crime
+Schlabber Sit || Sit and lie on almost anything. Free. || #/sit/installation || Free
 [[/cards]]
 
 ## Support
@@ -140,6 +141,7 @@ Every script has its own menu that works without Schlabber_Core. The required ac
 | Casino | \`/casinoadmin\` |
 | Dealer | \`/dealeradmin\` |
 | GPS Line | \`/gpsadmin\` |
+| Schlabber Sit | \`/sitzadmin\` |
 | All | \`/schlabber\` with Schlabber_Core |
 
 !> If a bad value breaks a script, reset it to \`config.lua\` from the server console: \`schlabber_reset schlabber_atmraub\`` },
@@ -996,6 +998,111 @@ ${logs('Dealer', 'Messages for sales, dealer changes, spot changes, refused sale
 • Loot from robberies goes straight into the worn bag, even if no dealer buys it. Can be turned off in game under General.
 • Add more robbery scripts to \`Config.LootFrom\`.
 • Money and black money always stay in the pockets.` }
+    } },
+    sit: { title: 'Schlabber Sit', pages: {
+      installation: { title: 'Installation', lead: 'Sit and lie on almost anything. Free, with seat picker, postures and an in game editor.', md: `## Requirements
+
+• \`es_extended\` and \`oxmysql\`
+• Optional: \`ox_target\`, a HUD or TextUI for the hints
+
+## Setup
+
+1. Get the free package in the [shop](https://schlabberdev-webstore.tebex.io). The script shows up in your [Cfx Portal](https://portal.cfx.re) under Granted Assets.
+2. Put the \`schlabber_sit\` folder into \`resources\`.
+3. Add it to \`server.cfg\` after \`oxmysql\` and \`es_extended\`:
+
+\`\`\`cfg
+ensure schlabber_sit
+\`\`\`
+
+4. Restart the server. The script creates the \`schlabber_sit\` table on the first start.
+
+${ESC}
+
+## Open files
+
+\`config.lua\`, \`config_poses.lua\`, \`config_seats.lua\`, \`config_server.lua\`, the language files in \`locales\` and \`custom/client.lua\` are yours to change.` },
+      spieler: { title: 'For players', lead: 'How your players sit down.', md: `<p class="shot"><img src="img/sit/en/handy.jpg?v=13" alt="Sitting with the phone" loading="lazy"></p>
+
+## Sitting down
+
+• Walk up to a chair, bench, sofa or bed and press **E**. With \`ox_target\` the eye works too.
+• On benches and sofas **arrow left and right** picks the seat. A marker shows where you will land.
+• While seated, arrow left and right moves you to the next seat if it is free.
+• Press **E** again to stand up. Taking damage makes you stand up (\`Config.StandOnDamage\`).
+
+## Postures and actions
+
+<p class="shot"><img src="img/sit/en/haltung.jpg?v=13" alt="Picking a posture" loading="lazy"></p>
+
+• **Arrow up and down** changes the posture. Out of the box there are 15 sitting postures and 3 for lying.
+• **G** cycles through actions like beer, coffee, food, smoking and phone. Changing the posture ends the action.
+
+<p class="shot"><img src="img/sit/en/aktion.jpg?v=13" alt="Action while seated" loading="lazy"></p>
+
+!> Taken seats are blocked. Two players never end up on the same seat.` },
+      einrichten: { title: 'Setup in game', lead: 'Set everything up in game with /sitzadmin.', md: `<p class="shot"><img src="img/sit/en/editor.jpg?v=13" alt="In game editor" loading="lazy"></p>
+
+## Who can use it?
+
+\`/sitzadmin\` (\`Config.AdminCommand\`) opens the editor. It needs the permission from \`Config.AdminAce\` (default \`command.schlabber\`) or one of the ESX groups in \`Config.AdminGroups\` (default admin and superadmin).
+
+## Seats
+
+• More than 150 furniture models work out of the box.
+• In pick mode click any object and give it a category like chair, bench, sofa or bed. The script works out height and width itself, but you can adjust them.
+• **Test sit** tries the seat right away.
+• Seats are saved per model. Set up a chair once and it works for every chair of that model on the map.
+
+## Fixed seats for MLOs
+
+Some seats inside buildings are not an object of their own, waiting benches in police stations for example. In pick mode just click the surface and create a fixed seat there. “Add another seat” places the next one right beside it. While the editor is open, see through figures sit on every fixed seat so you can check the spacing.
+
+## Freeze
+
+Light furniture likes to tip over in GTA. In the editor you freeze a model, or all of them at once with \`Config.FreezeAll\`.
+
+## Postures and settings
+
+The postures tab turns single postures on or off and sets their height. Settings holds keys, seat spacing and more. Whatever you save in game wins over \`config.lua\`.
+
+## Discord logs
+
+Enter the webhook in the editor or in \`config_server.lua\` as \`Config.Webhook\`. \`Config.LogEvents\` decides which messages are sent.
+
+!!> Never put the webhook address into \`config.lua\`. Players receive that file too.` },
+      konfiguration: { title: 'Configuration', md: `<p class="shot"><img src="img/sit/en/config.png?v=13" alt="config.lua" loading="lazy"></p>
+
+| File | Contents |
+| --- | --- |
+| \`config.lua\` | Language, permissions, keys, spacing, hints, notifications, colour |
+| \`config_poses.lua\` | Every posture and action |
+| \`config_seats.lua\` | Categories and the default furniture |
+| \`config_server.lua\` | Discord webhook and message types. Stays on the server |
+| \`custom/client.lua\` | Your own hints and notifications |
+| \`locales/*.lua\` | All texts |
+
+## Key values
+
+| Value | Default | Meaning |
+| --- | --- | --- |
+| \`Config.Interact\` | \`both\` | \`key\`, \`target\` or both |
+| \`Config.Key\` | \`38\` (E) | Key to sit down |
+| \`Config.ActionKey\` | \`47\` (G) | Key for actions |
+| \`Config.Distance\` | \`1.8\` | How close you have to be |
+| \`Config.SeatGap\` | \`0.6\` | Space between seats on benches and sofas |
+| \`Config.StandOnDamage\` | \`true\` | Stand up when hurt |
+| \`Config.FreezeAll\` | \`false\` | Freeze all seat furniture |
+| \`Config.Hints\` | \`auto\` | Hints through your HUD or TextUI |
+| \`Config.Notify\` | \`auto\` | Messages through your notify |
+
+!> \`setr schlabber_sit_debug 1\` in the server console prints extra output for troubleshooting.` },
+      changelog: { title: 'Changelog', md: `## <span class="ver">1.0.0</span> First version
+
+• Sit and lie on more than 150 furniture models, seat picker on benches and sofas.
+• 15 sitting postures, 3 for lying and actions like beer, coffee or smoking.
+• In game editor with mouse picking, fixed seats for MLOs and freeze.
+• Saves to the database, the table creates itself.` }
     } }
   };
 
