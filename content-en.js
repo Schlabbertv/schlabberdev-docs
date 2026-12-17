@@ -147,6 +147,10 @@ Every script has its own menu that works without Schlabber_Core. The required ac
 
 At the top of the \`/schlabber\` panel you choose inventory, bank, invoices, dispatch, police, EMS, garage, keys, notifications, target and minigames. Every script whose own setting is **Automatic** uses that choice, and the panel lists which scripts do.
 
+<p class="shot"><img src="img/core/en/globale-systeme.jpg" alt="Global systems in the panel" loading="lazy"></p>
+
+<p class="shot"><img src="img/core/en/erkennung.jpg" alt="The panel shows what is installed" loading="lazy"></p>
+
 Without Schlabber_Core every script detects what runs on your server. You can also set it in the script's \`config.lua\`.
 
 ## Supported
@@ -237,11 +241,15 @@ Without the ace the command is blocked and does not show up in chat. The table \
 ${ESC}` },
       panel: { title: 'The panel', md: `## Layout
 
+<p class="shot"><img src="img/core/en/autohaus.jpg" alt="The Schlabber_Core panel with the dealership settings" loading="lazy"></p>
+
 On the left you see every Schlabber script running on your server, on the right its settings grouped by topic, each with a short explanation.
 
 • Most changes apply **instantly**.
 • If a script needs a restart, the panel shows a button for it.
 • Item fields open a searchable list with images from your inventory.
+
+<p class="shot"><img src="img/core/en/hud.jpg" alt="Pick with one click in the panel" loading="lazy"></p>
 
 ## Priority
 

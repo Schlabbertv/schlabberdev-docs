@@ -180,6 +180,10 @@ Jedes Script hat ein eigenes Menü, das auch ohne Schlabber_Core funktioniert. W
 
 Ganz oben im Panel von \`/schlabber\` stehen die Globalen Systeme: Inventar, Bank, Rechnungen, Dispatch, Polizei, Medic, Garage, Schlüssel, Meldungen, Target und Minispiele. Jedes Script, dessen eigene Einstellung auf **Automatisch** steht, nimmt diese Auswahl. Darunter siehst du, welche Scripts sie gerade benutzen.
 
+<p class="shot"><img src="img/core/de/globale-systeme.jpg" alt="Globale Systeme im Panel" loading="lazy"></p>
+
+<p class="shot"><img src="img/core/de/erkennung.jpg" alt="Das Panel zeigt, was installiert ist" loading="lazy"></p>
+
 Ohne Schlabber_Core erkennt jedes Script selbst, was auf dem Server läuft. Fest einstellen kannst du es in der \`config.lua\` des Scripts.
 
 ## Was unterstützt wird
@@ -290,11 +294,15 @@ ${ESCROW_NOTE}`
           id: 'panel', title: 'Das Panel',
           md: `## Aufbau
 
+<p class="shot"><img src="img/core/de/autohaus.jpg" alt="Das Panel von Schlabber_Core mit den Einstellungen des Autohauses" loading="lazy"></p>
+
 Links stehen alle Schlabber Scripts, die auf deinem Server laufen. Rechts ihre Einstellungen, sortiert nach Bereichen. Jede Einstellung hat eine kurze Erklärung.
 
 • Die meisten Änderungen gelten **sofort**.
 • Muss ein Script neu starten, zeigt das Panel einen Knopf dafür.
 • Item Felder öffnen eine Liste mit Suche und Bildern aus deinem Inventar. Du musst keine Item Namen kennen.
+
+<p class="shot"><img src="img/core/de/hud.jpg" alt="Auswahl per Klick im Panel" loading="lazy"></p>
 
 ## Vorrang
 
