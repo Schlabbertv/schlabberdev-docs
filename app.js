@@ -17,7 +17,10 @@
 
   // Inline Formatierung
   function inline(t) {
+    const vers = [];
+    t = t.replace(/<span class="ver">([^<]+)<\/span>\s*/g, (_, v) => { vers.push(v); return '\u0001' + (vers.length - 1) + '\u0001'; });
     t = esc(t);
+    t = t.replace(/\u0001(\d+)\u0001/g, (_, i) => '<span class="ver">' + esc(vers[i]) + '</span>');
     const codes = [];
     t = t.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
     t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -126,7 +129,7 @@
 
   function toc() {
     const hs = [...document.querySelectorAll('.main h2, .main h3')];
-    $('#toc').innerHTML = hs.length > 1 ? `<b>${L('Auf dieser Seite', 'On this page')}</b>` + hs.map(h => `<a class="${h.tagName.toLowerCase()}" href="#${location.hash.split('#')[1]}#${h.id}" data-id="${h.id}">${h.textContent}</a>`).join('') : '';
+    $('#toc').innerHTML = hs.length > 1 ? `<b>${L('Auf dieser Seite', 'On this page')}</b>` + hs.map(h => `<a class="${h.tagName.toLowerCase()}" href="#${location.hash.split('#')[1]}#${h.id}" data-id="${h.id}">${[...h.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(" · ")}</a>`).join('') : '';
     $('#toc').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.id).scrollIntoView({ behavior: 'smooth' }); });
   }
 

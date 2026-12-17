@@ -51,36 +51,56 @@
   };
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const item = (n, lang, note) => {
-    const [de, en] = n.split('|'); const name = lang === 'en' && en ? en : de;
-    const ok = TESTED.includes(de);
-    return `<li class="${ok ? 'ok' : ''}"><span class="d"></span><code>${esc(name)}</code>${note ? `<small>${esc(note)}</small>` : ''}</li>`;
+  // Wert für die Config je Eintrag
+  const VAL = { esx_inventory: 'esx', esx_notify: 'esx', esx_addonaccount: 'esx', esx_garage: 'standard', okokGarage: 'standard',
+    'Eigene Rechnung|Built in': 'own', 'Eigene Meldung|Built in': 'default', 'Taste E|Key E': 'off', 'mHud': null };
+  // Config Schlüssel je Script und System
+  const KEY = {
+    atm: { inventory: null, notify: 'Notify', target: 'Target', dispatch: 'Dispatch', minigame: 'Minigame.system' },
+    autohaus: { inventory: 'InventorySystem', bank: 'BankSystem', billing: 'BillingSystem', garage: 'GarageSystem', keys: 'KeySystem', fuel: 'FuelSystem', notify: 'NotifySystem' },
+    casino: { inventory: 'InventorySystem', bank: 'BankSystem', notify: 'NotifySystem', target: 'Target' },
+    backpack: { notify: 'Notify', target: 'Target' },
+    dealer: { notify: 'Notify', target: 'Target' },
+    hud: { voice: 'Voice', fuel: 'Fuel' }
   };
+  const name = (n, en) => { const [d, e] = n.split('|'); return en && e ? e : d; };
+  const status = (ok, en) => `<span class="st${ok ? ' ok' : ''}"><i></i>${ok ? (en ? 'Tested' : 'Getestet') : (en ? 'Supported' : 'Unterstützt')}</span>`;
+  const table = (heads, rows) => `<div class="tbl integ-t"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+  function note(id, sys, n, en) {
+    if (n === 'mHud') return en ? 'Every player picks HUD 1 or HUD 2' : 'Jeder Spieler wählt HUD 1 oder HUD 2';
+    if (id === 'core') return en ? 'Pick in /schlabber, Global systems' : 'In /schlabber unter Globale Systeme';
+    const k = (KEY[id] || {})[sys];
+    if (!k) return en ? 'Detected automatically' : 'Wird automatisch erkannt';
+    const v = n in VAL ? VAL[n] : name(n);
+    return `<code>Config.${k} = '${esc(v)}'</code>`;
+  }
 
   function integ(id, lang) {
     const x = X[id], en = lang === 'en';
-    let o = '';
-    o += `<p class="integ-legend"><span><i class="d ok"></i>${en ? 'Running on our test server' : 'Läuft auf unserem Testserver'}</span><span><i class="d"></i>${en ? 'Supported' : 'Wird unterstützt'}</span></p>\n\n`;
+    let o = `<div class="integ-key"><div><b>${status(true, en)}</b><p>${en ? 'Running on our test server, verified without code changes' : 'Läuft auf unserem Testserver, geprüft und ohne Anpassung'}</p></div><div><b>${status(false, en)}</b><p>${en ? 'Supported by the bridge, but not tested by us' : 'Wird über die Bridge unterstützt, aber nicht bei uns getestet'}</p></div></div>\n\n`;
     o += `## ${en ? 'Requirements' : 'Voraussetzungen'}\n\n`;
     if (x.standalone) {
       o += (en ? 'None. The script runs on its own, without a framework and without a database.' : 'Keine. Das Script läuft für sich, ohne Framework und ohne Datenbank.') + '\n\n';
     } else {
-      let l = x.req.map(k => item(R[k][0], lang, en ? R[k][2] : R[k][1])).join('');
-      if (x.art) l += `<li class="ok"><span class="d"></span><code>Server Build ${x.art}+</code><small>${en ? 'artifact' : 'Artifact'}</small></li>`;
-      o += `<div class="integ"><ul>${l}</ul></div>\n\n`;
+      const rows = x.req.map(k => [`<code>${R[k][0]}</code>`, status(TESTED.includes(R[k][0]), en), esc(en ? R[k][2] : R[k][1])]);
+      if (x.art) rows.push([`<code>Server Build ${x.art}+</code>`, status(true, en), en ? 'FXServer artifact' : 'FXServer Artifact']);
+      o += table(['Script', 'Status', en ? 'Notes' : 'Hinweis'], rows) + '\n\n';
     }
-    if (x.sys.length || x.extra) {
-      o += `## ${en ? 'Integrations' : 'Integrationen'}\n\n`;
-      o += (en ? 'The script finds these on its own. If several are running, pick yours in the config or in Schlabber_Core under Global systems.'
-              : 'Das Script erkennt sie von selbst. Laufen mehrere, stellst du deins in der Config oder in Schlabber_Core unter Globale Systeme ein.') + '\n\n';
-      let h = '';
-      x.sys.forEach(k => { const c = S[k]; h += `<div class="ig"><h4>${en ? c[1] : c[0]}</h4><ul>${c[2].map(n => item(n, lang)).join('')}</ul></div>`; });
-      if (x.extra) h += `<div class="ig"><h4>${en ? 'Also' : 'Außerdem'}</h4><ul>${x.extra.map(e => item(e[0], lang, en ? e[2] : e[1])).join('')}</ul></div>`;
-      o += `<div class="integ grid">${h}</div>\n\n`;
+    if (x.sys.length) o += (en ? 'The script finds these on its own with `auto`. If several are running, set yours as shown in the notes.'
+                               : 'Mit `auto` erkennt das Script sie von selbst. Laufen mehrere, stellst du deins so ein, wie es im Hinweis steht.') + '\n\n';
+    x.sys.forEach(k => {
+      const c = S[k];
+      o += `## ${en ? c[1] : c[0]}\n\n`;
+      o += table(['Script', 'Status', en ? 'Notes' : 'Hinweis'], c[2].map(n => [`<code>${esc(name(n, en))}</code>`, status(TESTED.includes(name(n)) && name(n) !== 'ox_lib', en), note(id, k, n, en)])) + '\n\n';
+    });
+    if (x.extra) {
+      o += `## ${en ? 'Also' : 'Außerdem'}\n\n`;
+      o += table(['Script', 'Status', en ? 'Notes' : 'Hinweis'], x.extra.map(e => [`<code>${e[0]}</code>`, status(TESTED.includes(e[0]), en), esc(en ? e[2] : e[1])])) + '\n\n';
     }
     if (x.noteDe) o += '!> ' + (en ? x.noteEn : x.noteDe) + '\n\n';
-    o += en ? 'Your system is missing? Open a ticket in our Discord. We often add a bridge within a few days.'
-            : 'Dein System fehlt? Mach ein Ticket in unserem Discord auf. Oft bauen wir die Anbindung in ein paar Tagen ein.';
+    o += '!> ' + (en ? 'Your system is missing? Open a ticket in our Discord. We often add a bridge within a few days.'
+            : 'Dein System fehlt? Mach ein Ticket in unserem Discord auf. Oft bauen wir die Anbindung in ein paar Tagen ein.');
     return o;
   }
 

@@ -147,3 +147,23 @@ html[lang=en] .sd-de{display:none}
 .integ li.ok .d,.integ-legend .d.ok{background:#9eff00;box-shadow:0 0 8px rgba(158,255,0,.7)}
 .integ-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#aaa;margin:6px 0 4px}
 .integ-legend span{display:flex;align-items:center;gap:8px}
+
+/* Integrationen als Tabelle (wie JG) */
+.st{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#bbb}
+.st i{width:9px;height:9px;border-radius:50%;background:#666;display:inline-block}
+.st.ok{color:#e8e8e8}
+.st.ok i{background:#9eff00;box-shadow:0 0 8px rgba(158,255,0,.7)}
+.integ-t td:first-child{width:34%}
+.integ-t td:nth-child(2){width:22%}
+.integ-t td code{font-size:12.5px}
+.integ-key{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 10px}
+.integ-key>div{background:#262626;border:1px solid #333;border-radius:20px;padding:14px 18px}
+.integ-key b{font-weight:600}
+.integ-key p{margin:6px 0 0;color:#999;font-size:13.5px;line-height:1.5}
+@media(max-width:640px){.integ-key{grid-template-columns:1fr}.integ-t td:first-child,.integ-t td:nth-child(2){width:auto}}
+
+/* Changelog */
+h2:has(.ver){display:flex;align-items:center;gap:12px;padding-top:26px;margin-top:30px;border-top:1px solid #2c2c2c}
+h2:has(.ver):first-of-type{border-top:0;padding-top:0;margin-top:10px}
+h2 .ver{font-size:14px;padding:4px 14px;margin:0;flex:none}
+h2:has(.ver)+ul{background:#262626;border:1px solid #333;border-radius:20px;padding:16px 20px 16px 38px;margin-top:14px}
