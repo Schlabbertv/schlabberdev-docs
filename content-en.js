@@ -273,7 +273,11 @@ See [Global systems](#/start/globale-systeme).` },
       logs: { title: 'Discord logs', md: `Under **Admin panel** enter a webhook and pick what gets reported, for example who changed which setting, with the old and new value.
 
 You can also put the URL into \`config_server.lua\`, never into \`config.lua\`. More: [Discord logs](#/start/logs).` },
-      changelog: { title: 'Changelog', md: `## <span class="ver">1.5.2</span> Item picker with images
+      changelog: { title: 'Changelog', md: `## <span class="ver">1.6.0</span> Fuel script
+
+• New under global systems: the fuel script. Scripts that hand out vehicles fill the tank through it. Supports \`x-fuel\`, \`LegacyFuel\`, \`ox_fuel\`, \`cdn-fuel\`, \`ps-fuel\`, \`okokGasStation\` and Quasar Fuel Stations.
+
+## <span class="ver">1.5.2</span> Item picker with images
 
 • Item fields open a searchable list with your inventory images instead of typing names.
 
@@ -513,7 +517,16 @@ Need something to happen when a player hands over a car? Use \`Bridge.onVehicleT
 With ox_inventory the overview shows trunk and glovebox size from \`ox_inventory/data/vehicles.lua\` (\`Config.ShowStorage\`).
 
 ${logs('Dealership', 'Optional covers test drives, catalog, PC, keys, cash book, job changes, suspicious actions, a daily report and more. Turn everything off with `Config.DiscordLogs = false`.')}` },
-      changelog: { title: 'Changelog', md: `## <span class="ver">1.30</span> Multiple player dealerships
+      changelog: { title: 'Changelog', md: `## <span class="ver">1.31.0</span> Boats, aircraft, bikes and fuel
+
+• New categories for boats, planes, helicopters and bicycles. Build your own shops with them, like a boat shop at the harbor.
+• Sold boats, helis and planes go into the matching garage instead of the car garage.
+• New cars are delivered with a full tank, using the fuel script from global systems.
+• If an NPC dealership has display cars, the seller only offers their categories.
+• Admin mode in the shop: remove vehicles from the catalog with two clicks.
+• Emergency and modding vehicle equipment is previewed on the showroom spot of the nearest dealership.
+
+## <span class="ver">1.30</span> Multiple player dealerships
 
 • Several player dealerships with their own job.
 • Up to 10 PCs each, optionally a real laptop or monitor instead of a marker.
@@ -795,8 +808,12 @@ The worn backpack always counts. The server event \`schlabber_backpack:changed\`
 ${logs('Backpacks', 'Messages for purchases, drops, pickups, contents, confiscated backpacks and more.')}` },
       changelog: { title: 'Changelog', md: `## <span class="ver">1.5.3</span> Sorting and illegal goods
 
-• Illegal goods only fit into the backpack.
-• Every item stays exactly where you drag it while searching.` }
+• Illegal goods only fit into the backpack. Without one they drop to the ground.
+• Police can search a player's worn backpack.
+• Every item stays exactly where you drag it while searching.
+• You can now rearrange items in a backpack on the ground.
+• Split view: at a trunk or on the ground you see the worn backpack too (needs the file from \`install/ox_inventory\`, see installation).
+• Fixed items sometimes showing twice while searching.` }
     } },
 
     gps: { title: 'GPS Line', pages: {
@@ -962,9 +979,11 @@ ${ESC}` },
 | \`locales/*.lua\` | All texts |
 
 ${logs('Dealer', 'Messages for sales, dealer changes, spot changes, refused sales and more.')}` },
-      changelog: { title: 'Changelog', md: `## <span class="ver">1.6</span> Loot into the bag
+      changelog: { title: 'Changelog', md: `## <span class="ver">1.6.3</span> Loot into the bag
 
-• Loot from robberies goes straight into the worn bag.` }
+• Loot from robberies goes straight into the worn bag, even if no dealer buys it. Can be turned off in game under General.
+• Add more robbery scripts to \`Config.LootFrom\`.
+• Money and black money always stay in the pockets.` }
     } }
   };
 

@@ -334,7 +334,11 @@ Mehr dazu: [Discord Logs](#/start/logs).`
         },
         {
           id: 'changelog', title: 'Changelog',
-          md: `## <span class="ver">1.5.2</span> Item Auswahl mit Bildern
+          md: `## <span class="ver">1.6.0</span> Tank Script
+
+• Neu bei den Globalen Systemen: das Tank Script. Scripts, die Fahrzeuge ausgeben, füllen darüber den Tank. Dabei sind \`x-fuel\`, \`LegacyFuel\`, \`ox_fuel\`, \`cdn-fuel\`, \`ps-fuel\`, \`okokGasStation\` und Quasar Fuel Stations.
+
+## <span class="ver">1.5.2</span> Item Auswahl mit Bildern
 
 • Item Felder öffnen jetzt eine Liste mit Suche und den Bildern aus deinem Inventar, statt Namen abzutippen.
 
@@ -621,7 +625,16 @@ ${logs('Autohaus', 'Autohaus', 'Unter Optional gibt es Probefahrten, Katalog, PC
         },
         {
           id: 'changelog', title: 'Changelog',
-          md: `## <span class="ver">1.30</span> Mehrere Spielerautohäuser
+          md: `## <span class="ver">1.31.0</span> Boote, Flieger, Fahrräder und Tank
+
+• Neue Kategorien Boote, Flugzeuge, Helikopter und Fahrräder. Damit baust du eigene Läden, zum Beispiel einen Bootshop am Hafen.
+• Verkaufte Boote, Helis und Flugzeuge landen in der passenden Garage statt bei den Autos.
+• Neue Autos kommen vollgetankt, passend zum Tank Script aus den Globalen Systemen.
+• Hat ein NPC Autohaus Ausstellungsautos, bietet der Verkäufer nur deren Kategorien an.
+• Admin Modus im Shop: Fahrzeuge mit zwei Klicks aus dem Katalog nehmen.
+• Die Ausstattung von Einsatzfahrzeugen und Modding Autos siehst du auf dem Schauplatz des nächsten Autohauses.
+
+## <span class="ver">1.30</span> Mehrere Spielerautohäuser
 
 • Mehrere Spielerautohäuser mit eigenem Job.
 • Bis zu 10 PCs pro Haus, auf Wunsch als echter Laptop oder Monitor statt Marker.
@@ -998,8 +1011,12 @@ ${logs('Rucksäcke', 'Rucksäcke', 'Es gibt Meldungen für Käufe, Ablegen, Aufh
           id: 'changelog', title: 'Changelog',
           md: `## <span class="ver">1.5.3</span> Sortieren und illegale Ware
 
-• Illegale Ware passt nur noch in den Rucksack.
-• Beim Durchsuchen bleibt jedes Item genau da, wo du es hinziehst.`
+• Illegale Ware passt nur noch in den Rucksack. Ohne Rucksack fällt sie auf den Boden.
+• Die Polizei kann den getragenen Rucksack eines Spielers durchsuchen.
+• Beim Durchsuchen bleibt jedes Item genau da, wo du es hinziehst.
+• Im abgelegten Rucksack kannst du jetzt umsortieren.
+• Geteiltes Fenster: Am Kofferraum oder Boden siehst du den getragenen Rucksack gleich mit (braucht die Datei aus \`install/ox_inventory\`, siehe Installation).
+• Items wurden beim Durchsuchen manchmal doppelt angezeigt, behoben.`
         }
       ]
     },
@@ -1219,9 +1236,11 @@ ${logs('Dealer', 'Dealer', 'Es gibt Meldungen für Verkäufe, Änderungen an Dea
         },
         {
           id: 'changelog', title: 'Changelog',
-          md: `## <span class="ver">1.6</span> Beute in die Tasche
+          md: `## <span class="ver">1.6.3</span> Beute in die Tasche
 
-• Beute aus Raubüberfällen wandert direkt in die getragene Tasche.`
+• Beute aus Raubüberfällen wandert direkt in die getragene Tasche, auch wenn kein Dealer sie ankauft. Im Spiel unter Allgemein abschaltbar.
+• Weitere Raub Scripts trägst du in \`Config.LootFrom\` ein.
+• Geld und Schwarzgeld bleiben dabei immer in der Hosentasche.`
         }
       ]
     }
