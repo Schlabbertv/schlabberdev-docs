@@ -57,7 +57,7 @@ Support gibt es für alle Kunden über ein Ticket in unserem [Discord](https://d
   groups: [
     // ---------------------------------------------------------------- Start
     {
-      id: 'start', title: 'Getting Started', section: 'Grundlagen',
+      id: 'start', title: 'Erste Schritte', section: 'Grundlagen',
       pages: [
         {
           id: 'willkommen', title: 'Willkommen', h1: 'Schön, dass du ==da== bist.',
@@ -255,7 +255,7 @@ Schreib sie in [#vorschläge](https://discord.gg/RxB3f6Wr5X). Wir lesen alles.`
 
     // ---------------------------------------------------------------- Core
     {
-      id: 'core', title: 'Schlabber_Core', section: 'Scripts', free: true,
+      id: 'core', title: 'Schlabber_Core', section: 'Scripts',
       pages: [
         {
           id: 'installation', title: 'Installation',
