@@ -30,6 +30,7 @@ Discord logs || Add a webhook and choose what gets reported. || #/start/logs || 
 ## Scripts
 
 [[cards]]
+schlabber_bridge || The base for every script. Free and required. || #/bridge/installation || Free
 Schlabber_Core || One in game panel for all our scripts. Free. || #/core/installation || Free
 ATM Robbery || Pry it open or rip it out of the wall with a rope and a car. || #/atm/installation || Heist
 Dealership || NPC dealership and player run dealerships in one script. || #/autohaus/installation || Vehicles
@@ -52,14 +53,14 @@ Every customer gets support through a ticket in our [Discord](https://discord.gg
 
 • **ESX Legacy** is the base. QBCore and Qbox will follow.
 • **Everything adjustable in game.** Every script has its own admin menu. With the free [Schlabber_Core](#/core/installation) you can also do it all in one place with \`/schlabber\`.
-• **Open settings.** \`config.lua\`, language files and the connectors in \`bridge/\` stay open. The rest is protected by Cfx Asset Escrow.
+• **Open settings.** \`config.lua\`, language files, the connectors in \`bridge/\` and the shared [schlabber_bridge](#/bridge/installation) stay open. The rest is protected by Cfx Asset Escrow.
 • **German and English** included. More languages: copy a file in \`locales/\` and translate it.
 • **Discord logs**, every message type on or off.
 • **Tables are created automatically.** No SQL file to import.
 
 ## Order in server.cfg
 
-Schlabber_Core starts before all other Schlabber scripts, the minigames before the scripts that use them. After that the order does not matter.
+The free [schlabber_bridge](#/bridge/installation) starts first, no Schlabber script runs without it. Schlabber_Core starts next, before all other Schlabber scripts, the minigames before the scripts that use them. After that the order does not matter.
 
 \`\`\`cfg
 ensure es_extended
@@ -67,6 +68,7 @@ ensure oxmysql
 ensure ox_lib
 ensure ox_inventory
 
+ensure schlabber_bridge
 ensure schlabber_core
 ensure schlabber_minigames
 ensure schlabber_hud
@@ -218,6 +220,7 @@ Post it in [#suggestions](https://discord.gg/RxB3f6Wr5X). We read everything.` }
     core: { title: 'Schlabber_Core', pages: {
       installation: { title: 'Installation', lead: 'One in game panel for all Schlabber.Dev scripts. Free.', md: `## Requirements
 
+• [schlabber_bridge](#/bridge/installation), free and required
 • \`es_extended\` (ESX Legacy)
 • \`oxmysql\`
 
@@ -227,6 +230,7 @@ Post it in [#suggestions](https://discord.gg/RxB3f6Wr5X). We read everything.` }
 2. Add it to \`server.cfg\` **before** the other Schlabber scripts:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_core
 \`\`\`
 
@@ -295,6 +299,7 @@ You can also put the URL into \`config_server.lua\`, never into \`config.lua\`. 
     atm: { title: 'ATM Robbery', pages: {
       installation: { title: 'Installation', lead: 'No robbery where you just hold a key.', md: `## Requirements
 
+• [schlabber_bridge](#/bridge/installation), free and required
 • \`es_extended\` (ESX Legacy)
 • OneSync
 
@@ -304,6 +309,7 @@ You can also put the URL into \`config_server.lua\`, never into \`config.lua\`. 
 2. Add it to \`server.cfg\` after \`es_extended\`:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_atmraub
 \`\`\`
 
@@ -414,6 +420,7 @@ Handy for bank and target scripts, see [Bank scripts](#/atm/konfiguration#bank-s
     autohaus: { title: 'Dealership', pages: {
       installation: { title: 'Installation', lead: 'NPC dealership and player run dealerships in one script.', md: `## Requirements
 
+• [schlabber_bridge](#/bridge/installation), free and required
 • \`es_extended\`, \`ox_lib\`, \`oxmysql\`
 • \`esx_addonaccount\`, \`esx_society\`
 • OneSync
@@ -424,6 +431,7 @@ Handy for bank and target scripts, see [Bank scripts](#/atm/konfiguration#bank-s
 2. Add it to \`server.cfg\` after its dependencies:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_autohaus
 \`\`\`
 
@@ -557,6 +565,7 @@ ${logs('Dealership', 'Optional covers test drives, catalog, PC, keys, cash book,
     casino: { title: 'Casino', pages: {
       installation: { title: 'Installation', lead: 'Multiple casinos, NPC run or a player job. Everything is placed in game.', md: `## Requirements
 
+• [schlabber_bridge](#/bridge/installation), free and required
 • \`es_extended\`, \`oxmysql\`, \`ox_lib\`
 • Recommended: \`ox_inventory\`, \`ox_target\`
 • Game build with the Diamond Casino (2060 or newer)
@@ -567,6 +576,7 @@ ${logs('Dealership', 'Optional covers test drives, catalog, PC, keys, cash book,
 2. Add it to \`server.cfg\` after ESX, oxmysql and ox_lib:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_casino
 \`\`\`
 
@@ -646,6 +656,7 @@ ${logs('Casino')}` },
     hud: { title: 'HUD', pages: {
       installation: { title: 'Installation', lead: 'Every player builds their own HUD with /hud. Replaces esx_hud and esx_notify.', md: `## Requirements
 
+• [schlabber_bridge](#/bridge/installation), free and required
 • \`es_extended\`, \`oxmysql\`, OneSync
 • Optional: \`esx_status\` (hunger, thirst), a voice system, \`esx_cruisecontrol\` (seatbelt)
 
@@ -657,6 +668,7 @@ ${logs('Casino')}` },
 \`\`\`cfg
 stop esx_hud
 stop esx_notify
+ensure schlabber_bridge
 ensure schlabber_hud
 \`\`\`
 
@@ -756,6 +768,7 @@ Put the webhook into \`config_server.lua\` or set it in game under \`/schlabber\
     backpack: { title: 'Backpacks', pages: {
       installation: { title: 'Installation', lead: 'Buy, wear, take off and drop with everything inside.', md: `## Requirements
 
+• [schlabber_bridge](#/bridge/installation), free and required
 • \`es_extended\`, \`ox_inventory\`, \`oxmysql\`, OneSync
 • Optional: \`ox_target\` or \`qb-target\`
 
@@ -765,6 +778,7 @@ Put the webhook into \`config_server.lua\` or set it in game under \`/schlabber\
 2. Add it to \`server.cfg\` after \`ox_inventory\`:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_backpack
 \`\`\`
 
@@ -835,6 +849,7 @@ ${logs('Backpacks', 'Messages for purchases, drops, pickups, contents, confiscat
 2. Add it to \`server.cfg\`:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_gps
 \`\`\`
 
@@ -894,6 +909,7 @@ exports.schlabber_gps:setPlayerSetting('Width', 2.0) -- own value, nil uses the 
 2. Add it to \`server.cfg\` **before** the scripts that use it:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_minigames
 \`\`\`
 
@@ -956,6 +972,7 @@ end
     dealer: { title: 'Dealer', pages: {
       installation: { title: 'Installation', lead: 'Dealers and fences who keep moving. Sell from the bag you are wearing.', md: `## Requirements
 
+• [schlabber_bridge](#/bridge/installation), free and required
 • \`es_extended\`, \`ox_inventory\`, \`oxmysql\`, OneSync
 • Recommended: [Backpacks](#/backpack/installation) for selling from the bag. Without it dealers buy from the pockets.
 • Optional: \`ox_target\` or \`qb-target\`
@@ -966,6 +983,7 @@ end
 2. Add it to \`server.cfg\` after \`ox_inventory\` and \`schlabber_backpack\`:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_dealer
 \`\`\`
 
@@ -1002,6 +1020,7 @@ ${logs('Dealer', 'Messages for sales, dealer changes, spot changes, refused sale
     sit: { title: 'Schlabber Sit', pages: {
       installation: { title: 'Installation', lead: 'Sit and lie on almost anything. Free, with seat picker, postures and an in game editor.', md: `## Requirements
 
+• [schlabber_bridge](#/bridge/installation), free and required
 • \`es_extended\` and \`oxmysql\`
 • Optional: \`ox_target\`, a HUD or TextUI for the hints
 
@@ -1012,6 +1031,7 @@ ${logs('Dealer', 'Messages for sales, dealer changes, spot changes, refused sale
 3. Add it to \`server.cfg\` after \`oxmysql\` and \`es_extended\`:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_sit
 \`\`\`
 

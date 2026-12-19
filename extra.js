@@ -5,11 +5,108 @@
   const D = window.DOCS;
   const ESCROW = '!> Beim Hochladen auf den Server **alle Dateien** übertragen, auch die versteckte `.fxap`. Fehlt sie, startet das Script nicht.';
   const ESCROW_EN = '!> Upload **all files** to your server, including the hidden `.fxap`. Without it the script does not start.';
+
+  // schlabber_bridge: gemeinsame Grundlage, steht direkt nach Erste Schritte
+  D.groups.splice(1, 0, { id: 'bridge', title: 'schlabber_bridge', titleEn: 'schlabber_bridge', section: 'Grundlagen', sectionEn: 'Basics', pages: [
+    { id: 'installation', title: 'Installation', titleEn: 'Installation', lead: 'Die Grundlage für alle Schlabber.Dev Scripts. Kostenlos, komplett offen und Pflicht.', leadEn: 'The base for every Schlabber.Dev script. Free, fully open and required.', md: `## Warum es sie gibt
+
+Jedes unserer Scripts braucht schlabber_bridge. Sie erkennt dein Framework und die Systeme auf deinem Server, damit nicht jedes Script das selbst machen muss. Ohne sie startet kein Schlabber Script.
+
+Du bekommst sie kostenlos im Shop und automatisch bei jedem Kauf dazu. Sie liegt danach in [portal.cfx.re](https://portal.cfx.re) unter Granted Assets.
+
+## Einbau
+
+1. Ordner \`schlabber_bridge\` in \`resources\` legen. Den Namen nicht ändern.
+2. In die \`server.cfg\` **vor** allen Schlabber Scripts eintragen:
+
+\`\`\`cfg
+ensure schlabber_bridge
+ensure schlabber_core
+ensure schlabber_autohaus
+\`\`\`
+
+3. Server starten. In der Konsole steht dann zum Beispiel \`[schlabber_bridge] 1.2.0, framework: esx\`.
+
+!!> Die Scripts prüfen beim Start, ob schlabber_bridge läuft und ob ihr eigener Ordner noch so heißt wie geliefert. Sonst stoppen sie sich selbst.
+
+!> Nach einem Update der Bridge einmal den ganzen Server neu starten, damit alle Scripts die neue Fassung laden.`, en: `## Why it exists
+
+Every one of our scripts needs schlabber_bridge. It detects your framework and the systems on your server, so not every script has to do that on its own. No Schlabber script starts without it.
+
+You get it for free in the shop and automatically with every purchase. It shows up in [portal.cfx.re](https://portal.cfx.re) under Granted Assets.
+
+## Install
+
+1. Put the folder \`schlabber_bridge\` into \`resources\`. Keep its name.
+2. Add it to \`server.cfg\` **before** every Schlabber script:
+
+\`\`\`cfg
+ensure schlabber_bridge
+ensure schlabber_core
+ensure schlabber_autohaus
+\`\`\`
+
+3. Start the server. The console then shows something like \`[schlabber_bridge] 1.2.0, framework: esx\`.
+
+!!> On start the scripts check that schlabber_bridge is running and that their own folder still has its original name. Otherwise they stop themselves.
+
+!> After a bridge update restart the whole server once, so every script loads the new version.` },
+    { id: 'konfiguration', title: 'Konfiguration', titleEn: 'Configuration', md: `## config.lua
+
+Alles für alle Scripts steht in \`schlabber_bridge/config.lua\`. Meist reicht \`'auto'\`, dann sucht die Bridge selbst, was läuft. Wählt ein Script in seiner eigenen \`config.lua\` etwas anderes, gilt das für dieses Script.
+
+| Einstellung | Wofür |
+|---|---|
+| \`BridgeConfig.Framework\` | ESX Legacy, QBCore oder Qbox |
+| \`BridgeConfig.Inventory\` | ox_inventory, qb-inventory, qs-inventory, codem-inventory, core_inventory, origen_inventory, tgiann-inventory oder ESX |
+| \`BridgeConfig.Money\` | Firmenkassen: Renewed-Banking, okokBanking, qs-banking, wasabi_banking, tgg-banking, fd_banking, kartik-banking, tgiann-bank, qb-banking, codem-bank oder esx_addonaccount |
+| \`BridgeConfig.Billing\` | Rechnungen: codem-billing, okokBilling, billing_ui, cs_billing |
+| \`BridgeConfig.Fuel\` | x-fuel, LegacyFuel, ox_fuel, cdn-fuel, ps-fuel, okokGasStation, qs-fuelstations |
+| \`BridgeConfig.Notify\` | Meldungen: schlabber_hud, Framework, ox_lib, okokNotify, mythic_notify, pNotify, t-notify, wasabi_notify, lation_ui, brutal_notify, r_notify |
+| \`BridgeConfig.TextUI\` | Tastenhinweise: schlabber_hud, esx_textui, QBCore und Qbox, okokTextUI, cd_drawtextui, jg-textui, lation_ui, ox_lib |
+| \`BridgeConfig.Keys\` | Fahrzeugschlüssel: Renewed-Vehiclekeys, qs-vehiclekeys, wasabi_carlock, MrNewbVehicleKeys, jg-vehiclekeys, qb-vehiclekeys, cd_garage, okokGarage |
+| \`BridgeConfig.PoliceJobs\` | Welche Jobs als Polizei zählen |
+| \`BridgeConfig.BlackMoneyItem\` | QBCore und Qbox: Item für Schwarzgeld, oft \`markedbills\` |
+| \`BridgeConfig.Garage\` | QBCore und Qbox: Garage für gekaufte Autos |
+
+## Eigenes System
+
+Fehlt dein Inventar oder deine Bank, trägst du in \`systems.lua\` oben bei \`Systems.custom\` deine eigenen Funktionen ein und wählst in der config \`'custom'\`. Die Bridge ist komplett offen.
+
+## Tot oder bewusstlos
+
+Fällt ein Spieler um, schließen alle Schlabber Scripts ihre Fenster, nur das HUD bleibt. Erkannt werden GTA selbst, das Framework, visn_are, wasabi, osp_ambulance und ars_ambulancejob.`, en: `## config.lua
+
+Everything for every script sits in \`schlabber_bridge/config.lua\`. Usually \`'auto'\` is enough, then the bridge looks for what is running. If a script picks something else in its own \`config.lua\`, that wins for that script.
+
+| Setting | What for |
+|---|---|
+| \`BridgeConfig.Framework\` | ESX Legacy, QBCore or Qbox |
+| \`BridgeConfig.Inventory\` | ox_inventory, qb-inventory, qs-inventory, codem-inventory, core_inventory, origen_inventory, tgiann-inventory or ESX |
+| \`BridgeConfig.Money\` | Society accounts: Renewed-Banking, okokBanking, qs-banking, wasabi_banking, tgg-banking, fd_banking, kartik-banking, tgiann-bank, qb-banking, codem-bank or esx_addonaccount |
+| \`BridgeConfig.Billing\` | Billing: codem-billing, okokBilling, billing_ui, cs_billing |
+| \`BridgeConfig.Fuel\` | x-fuel, LegacyFuel, ox_fuel, cdn-fuel, ps-fuel, okokGasStation, qs-fuelstations |
+| \`BridgeConfig.Notify\` | Notifications: schlabber_hud, framework, ox_lib, okokNotify, mythic_notify, pNotify, t-notify, wasabi_notify, lation_ui, brutal_notify, r_notify |
+| \`BridgeConfig.TextUI\` | Key hints: schlabber_hud, esx_textui, QBCore and Qbox, okokTextUI, cd_drawtextui, jg-textui, lation_ui, ox_lib |
+| \`BridgeConfig.Keys\` | Vehicle keys: Renewed-Vehiclekeys, qs-vehiclekeys, wasabi_carlock, MrNewbVehicleKeys, jg-vehiclekeys, qb-vehiclekeys, cd_garage, okokGarage |
+| \`BridgeConfig.PoliceJobs\` | Which jobs count as police |
+| \`BridgeConfig.BlackMoneyItem\` | QBCore and Qbox: item used as black money, often \`markedbills\` |
+| \`BridgeConfig.Garage\` | QBCore and Qbox: garage for bought vehicles |
+
+## Your own system
+
+Missing your inventory or bank? Add your own functions at \`Systems.custom\` at the top of \`systems.lua\` and pick \`'custom'\` in the config. The bridge is fully open.
+
+## Dead or knocked out
+
+When a player goes down, every Schlabber script closes its windows, only the HUD stays. Detected are GTA itself, the framework, visn_are, wasabi, osp_ambulance and ars_ambulancejob.` }
+  ] });
   D.groups.push({ id: 'admin', title: 'Admin Menü', titleEn: 'Admin menu', pages: [
     { id: 'installation', title: 'Installation', titleEn: 'Installation', lead: 'Ränge, Rechte, Akten, Bans und Server Werkzeuge. Alles im Spiel per Klick.', leadEn: 'Ranks, permissions, records, bans and server tools. Everything in game with a click.', md: `1. Ordner \`schlabber_admin\` in \`resources\` legen.
 2. In die \`server.cfg\` eintragen. Die \`add_ace\` Zeilen braucht das Menü, damit es Script Rechte der Ränge vergeben und Resourcen neu starten darf:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_admin
 
 add_ace resource.schlabber_admin command.add_ace allow
@@ -33,6 +130,7 @@ ${ESCROW}`, en: `1. Put the folder \`schlabber_admin\` into \`resources\`.
 2. Add it to \`server.cfg\`. The menu needs the \`add_ace\` lines to give script permissions to ranks and to restart resources:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_admin
 
 add_ace resource.schlabber_admin command.add_ace allow
@@ -421,11 +519,13 @@ If your pause menu supports custom actions, add one that runs \`aduty\`, and a b
   // Fehlerbehebung: [Problem, Lösung] je Sprache
   const COMMON = {
     de: [
+      ['Script stoppt direkt nach dem Start', 'Die kostenlose [schlabber_bridge](#/bridge/installation) fehlt, startet zu spät oder ein Ordner wurde umbenannt. Trag \`ensure schlabber_bridge\` in der \`server.cfg\` **vor** allen Schlabber Scripts ein und lass die Ordnernamen so, wie sie geliefert werden.'],
       ['Script startet nicht, in der Konsole steht etwas von Escrow oder „You lack the required entitlement“', 'Das Script gehört nicht zum Lizenzschlüssel deines Servers. Prüfe im [Cfx Portal](https://portal.cfx.re), ob das Script auf dem Account liegt, zu dem der `sv_licenseKey` gehört. Danach den Server komplett neu starten. Mehr dazu unter [Script startet nicht](#/start/escrow).'],
       ['„Failed to verify protected resource“', 'Beim Hochladen fehlt die versteckte Datei `.fxap`. Lade den Ordner noch einmal komplett hoch, am besten als ZIP und erst auf dem Server entpacken.'],
       ['„Could not find dependency …“ beim Start', 'Eine Voraussetzung fehlt oder startet später. Trag in der `server.cfg` alle Voraussetzungen von oben **vor** dem Script ein.'],
     ],
     en: [
+      ['Script stops right after starting', 'The free [schlabber_bridge](#/bridge/installation) is missing, starts too late or a folder was renamed. Add \`ensure schlabber_bridge\` to your \`server.cfg\` **before** every Schlabber script and keep the folder names as delivered.'],
       ['Script does not start, the console mentions escrow or “You lack the required entitlement”', 'The script does not belong to your server key. Check in the [Cfx Portal](https://portal.cfx.re) that the script sits on the account that owns your `sv_licenseKey`. Then restart the whole server. More under [Script does not start](#/start/escrow).'],
       ['“Failed to verify protected resource”', 'The hidden `.fxap` file is missing after the upload. Upload the whole folder again, best as a ZIP that you unpack on the server.'],
       ['“Could not find dependency …” on start', 'A requirement is missing or starts later. Put every requirement from above **before** the script in your `server.cfg`.'],
@@ -546,7 +646,7 @@ If your pause menu supports custom actions, add one that runs \`aduty\`, and a b
   function trouble(id, lang) {
     const list = (T[id] || []).slice();
     const x = X[id];
-    const common = x && !x.standalone ? COMMON[lang] : COMMON[lang].slice(0, 2);
+    const common = x && !x.standalone ? COMMON[lang] : COMMON[lang].slice(0, 3);
     const rows = common.concat(list.map(e => e[lang]));
     let o = (lang === 'en' ? 'The most common problems and how to fix them. Always look at the server console first, the first red line usually says what is wrong.'
                           : 'Die häufigsten Probleme und wie du sie löst. Schau immer zuerst in die Serverkonsole, die erste rote Zeile sagt meist schon, was fehlt.') + '\n\n';

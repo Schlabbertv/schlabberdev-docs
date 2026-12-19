@@ -38,6 +38,7 @@ Discord Logs || Webhook eintragen und Meldungen auswählen. || #/start/logs || S
 ## Scripts
 
 [[cards]]
+schlabber_bridge || Die Grundlage für alle Scripts. Kostenlos und Pflicht. || #/bridge/installation || Gratis
 Schlabber_Core || Ein Panel im Spiel für alle unsere Scripts. Kostenlos. || #/core/installation || Gratis
 ATM Raub || Aufbrechen oder mit Seil und Auto aus der Wand reißen. || #/atm/installation || Heist
 Autohaus || NPC Autohaus und Spielerautohäuser in einem Script. || #/autohaus/installation || Fahrzeuge
@@ -67,14 +68,14 @@ Support gibt es für alle Kunden über ein Ticket in unserem [Discord](https://d
 
 • **ESX Legacy** ist die Grundlage. QBCore und Qbox kommen später dazu.
 • **Alles im Spiel einstellbar.** Jedes Script hat ein eigenes Admin Menü. Mit dem kostenlosen [Schlabber_Core](#/core/installation) geht alles zusätzlich zentral über \`/schlabber\`.
-• **Offene Einstellungen.** \`config.lua\`, Sprachdateien und die Anbindungen in \`bridge/\` bleiben offen. Der Rest ist über Cfx Asset Escrow geschützt.
+• **Offene Einstellungen.** \`config.lua\`, Sprachdateien, die Anbindungen in \`bridge/\` und die gemeinsame [schlabber_bridge](#/bridge/installation) bleiben offen. Der Rest ist über Cfx Asset Escrow geschützt.
 • **Deutsch und Englisch** sind dabei. Weitere Sprachen: Datei in \`locales/\` kopieren und übersetzen.
 • **Discord Logs** für jede Meldung einzeln an und aus.
 • **Tabellen legt das Script selbst an.** Du musst keine SQL Datei einspielen.
 
 ## Reihenfolge in der server.cfg
 
-Schlabber_Core startet vor allen anderen Schlabber Scripts, die Minispiele vor den Scripts, die sie nutzen. Danach ist die Reihenfolge egal.
+Die kostenlose [schlabber_bridge](#/bridge/installation) startet als Erstes, ohne sie läuft kein Schlabber Script. Schlabber_Core startet danach vor allen anderen Schlabber Scripts, die Minispiele vor den Scripts, die sie nutzen. Danach ist die Reihenfolge egal.
 
 \`\`\`cfg
 ensure es_extended
@@ -82,6 +83,7 @@ ensure oxmysql
 ensure ox_lib
 ensure ox_inventory
 
+ensure schlabber_bridge
 ensure schlabber_core
 ensure schlabber_minigames
 ensure schlabber_hud
@@ -268,6 +270,7 @@ Schreib sie in [#vorschläge](https://discord.gg/RxB3f6Wr5X). Wir lesen alles.`
           lead: 'Ein Panel im Spiel für alle Schlabber.Dev Scripts. Kostenlos.',
           md: `## Voraussetzungen
 
+• [schlabber_bridge](#/bridge/installation), kostenlos und Pflicht
 • \`es_extended\` (ESX Legacy)
 • \`oxmysql\`
 
@@ -277,6 +280,7 @@ Schreib sie in [#vorschläge](https://discord.gg/RxB3f6Wr5X). Wir lesen alles.`
 2. In die \`server.cfg\` **vor** den anderen Schlabber Scripts eintragen:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_core
 \`\`\`
 
@@ -364,6 +368,7 @@ Mehr dazu: [Discord Logs](#/start/logs).`
           lead: 'Kein Raub, bei dem man nur eine Taste gedrückt hält.',
           md: `## Voraussetzungen
 
+• [schlabber_bridge](#/bridge/installation), kostenlos und Pflicht
 • \`es_extended\` (ESX Legacy)
 • OneSync
 
@@ -373,6 +378,7 @@ Mehr dazu: [Discord Logs](#/start/logs).`
 2. In die \`server.cfg\` nach \`es_extended\` eintragen:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_atmraub
 \`\`\`
 
@@ -508,6 +514,7 @@ Praktisch für Bank und Target Scripts, siehe [Bankscripts](#/atm/konfiguration#
           lead: 'Das normale Autohaus mit NPC und Autohäuser, die deine Spieler als Job führen. In einem Script.',
           md: `## Voraussetzungen
 
+• [schlabber_bridge](#/bridge/installation), kostenlos und Pflicht
 • \`es_extended\`, \`ox_lib\`, \`oxmysql\`
 • \`esx_addonaccount\`, \`esx_society\`
 • OneSync
@@ -518,6 +525,7 @@ Praktisch für Bank und Target Scripts, siehe [Bankscripts](#/atm/konfiguration#
 2. In die \`server.cfg\` nach den Abhängigkeiten eintragen:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_autohaus
 \`\`\`
 
@@ -673,6 +681,7 @@ ${logs('Autohaus', 'Autohaus', 'Unter Optional gibt es Probefahrten, Katalog, PC
           lead: 'Mehrere Casinos, vom NPC betrieben oder von Spielern als Job. Alles wird im Spiel aufgestellt.',
           md: `## Voraussetzungen
 
+• [schlabber_bridge](#/bridge/installation), kostenlos und Pflicht
 • \`es_extended\`, \`oxmysql\`, \`ox_lib\`
 • Empfohlen: \`ox_inventory\`, \`ox_target\`
 • Spiel Build mit dem Diamond Casino (ab 2060)
@@ -683,6 +692,7 @@ ${logs('Autohaus', 'Autohaus', 'Unter Optional gibt es Probefahrten, Katalog, PC
 2. In die \`server.cfg\` nach ESX, oxmysql und ox_lib:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_casino
 \`\`\`
 
@@ -782,6 +792,7 @@ ${logs('Casino', 'Casino')}`
           lead: 'Jeder Spieler baut sich sein HUD mit /hud selbst. Ersetzt esx_hud und esx_notify.',
           md: `## Voraussetzungen
 
+• [schlabber_bridge](#/bridge/installation), kostenlos und Pflicht
 • \`es_extended\`, \`oxmysql\`, OneSync
 • Optional: \`esx_status\` (Hunger, Durst), ein Voice System, \`esx_cruisecontrol\` (Gurt)
 
@@ -793,6 +804,7 @@ ${logs('Casino', 'Casino')}`
 \`\`\`cfg
 stop esx_hud
 stop esx_notify
+ensure schlabber_bridge
 ensure schlabber_hud
 \`\`\`
 
@@ -914,6 +926,7 @@ Webhook in die \`config_server.lua\` eintragen oder im Spiel unter \`/schlabber\
           lead: 'Kaufen, anziehen, ausziehen und samt Inhalt ablegen.',
           md: `## Voraussetzungen
 
+• [schlabber_bridge](#/bridge/installation), kostenlos und Pflicht
 • \`es_extended\`, \`ox_inventory\`, \`oxmysql\`, OneSync
 • Optional: \`ox_target\` oder \`qb-target\`
 
@@ -923,6 +936,7 @@ Webhook in die \`config_server.lua\` eintragen oder im Spiel unter \`/schlabber\
 2. In die \`server.cfg\` nach \`ox_inventory\` eintragen:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_backpack
 \`\`\`
 
@@ -1046,12 +1060,13 @@ ${logs('Rucksäcke', 'Rucksäcke', 'Es gibt Meldungen für Käufe, Ablegen, Aufh
 2. In die \`server.cfg\` eintragen:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_gps
 \`\`\`
 
 3. Server neu starten, oder in der Konsole \`refresh\` und danach \`ensure schlabber_gps\`.
 
-Es wird kein anderes Script gebraucht. Englisch: \`Config.Locale = 'en'\`.
+Außer der kostenlosen [schlabber_bridge](#/bridge/installation) wird kein anderes Script gebraucht. Englisch: \`Config.Locale = 'en'\`.
 
 ${ESCROW_NOTE}`
         },
@@ -1124,6 +1139,7 @@ exports.schlabber_gps:setPlayerSetting('Width', 2.0) -- eigener Wert, nil nimmt 
 2. In die \`server.cfg\` **vor** den Scripts eintragen, die es benutzen:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_minigames
 \`\`\`
 
@@ -1201,6 +1217,7 @@ end
           lead: 'Dealer und Hehler, die ständig den Platz wechseln. Ware aus der getragenen Tasche verkaufen.',
           md: `## Voraussetzungen
 
+• [schlabber_bridge](#/bridge/installation), kostenlos und Pflicht
 • \`es_extended\`, \`ox_inventory\`, \`oxmysql\`, OneSync
 • Empfohlen: [Rucksäcke](#/backpack/installation) für den Verkauf aus der Tasche. Ohne kaufen alle Dealer aus den Hosentaschen.
 • Optional: \`ox_target\` oder \`qb-target\`
@@ -1211,6 +1228,7 @@ end
 2. In die \`server.cfg\` nach \`ox_inventory\` und \`schlabber_backpack\` eintragen:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_dealer
 \`\`\`
 
@@ -1266,6 +1284,7 @@ ${logs('Dealer', 'Dealer', 'Es gibt Meldungen für Verkäufe, Änderungen an Dea
           lead: 'Sitzen und Liegen auf fast allem. Kostenlos, mit Platzwahl, Haltungen und Editor im Spiel.',
           md: `## Voraussetzungen
 
+• [schlabber_bridge](#/bridge/installation), kostenlos und Pflicht
 • \`es_extended\` und \`oxmysql\`
 • Optional: \`ox_target\`, ein HUD oder TextUI für die Hinweise
 
@@ -1276,6 +1295,7 @@ ${logs('Dealer', 'Dealer', 'Es gibt Meldungen für Verkäufe, Änderungen an Dea
 3. In die \`server.cfg\` nach \`oxmysql\` und \`es_extended\` eintragen:
 
 \`\`\`cfg
+ensure schlabber_bridge
 ensure schlabber_sit
 \`\`\`
 
