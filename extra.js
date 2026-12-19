@@ -10,47 +10,99 @@
   D.groups.splice(1, 0, { id: 'bridge', title: 'schlabber_bridge', titleEn: 'schlabber_bridge', section: 'Grundlagen', sectionEn: 'Basics', pages: [
     { id: 'installation', title: 'Installation', titleEn: 'Installation', lead: 'Die Grundlage für alle Schlabber.Dev Scripts. Kostenlos, komplett offen und Pflicht.', leadEn: 'The base for every Schlabber.Dev script. Free, fully open and required.', md: `## Warum es sie gibt
 
-Jedes unserer Scripts braucht schlabber_bridge. Sie erkennt dein Framework und die Systeme auf deinem Server, damit nicht jedes Script das selbst machen muss. Ohne sie startet kein Schlabber Script.
+Jedes unserer Scripts braucht schlabber_bridge. Sie erkennt dein Framework (ESX Legacy, QBCore oder Qbox) und die Systeme auf deinem Server, also Inventar, Bank, Meldungen, Schlüssel und so weiter. Die Scripts fragen dann einfach die Bridge, statt das jedes Mal selbst zu machen. Ohne sie startet kein Schlabber Script.
 
-Du bekommst sie kostenlos im Shop und automatisch bei jedem Kauf dazu. Sie liegt danach in [portal.cfx.re](https://portal.cfx.re) unter Granted Assets.
+Die Bridge kostet nichts und ist komplett offen. Du kannst jede Datei lesen und anpassen.
+
+## Herunterladen
+
+1. Hol dir die Bridge kostenlos in unserem Shop. Kaufst du ein Script, ist sie automatisch mit dabei.
+2. Melde dich auf [portal.cfx.re](https://portal.cfx.re) mit dem Cfx Account an, mit dem du gekauft hast.
+3. Unter **Granted Assets** findest du \`schlabber_bridge\`. Lade sie herunter und entpacke die ZIP.
 
 ## Einbau
 
-1. Ordner \`schlabber_bridge\` in \`resources\` legen. Den Namen nicht ändern.
-2. In die \`server.cfg\` **vor** allen Schlabber Scripts eintragen:
+1. Den Ordner \`schlabber_bridge\` in deinen \`resources\` Ordner legen. Er darf auch in einem Unterordner wie \`[schlabber]\` liegen.
+2. Den Ordnernamen nicht ändern. Er muss genau \`schlabber_bridge\` heißen.
+3. In der \`server.cfg\` die Bridge **nach** deinem Framework und **vor** deinen Schlabber Scripts starten. Danach kannst du jedes Schlabber Script starten, das du hast, egal welches und in welcher Reihenfolge:
 
 \`\`\`cfg
+ensure oxmysql
+ensure es_extended
+
 ensure schlabber_bridge
+
+# danach deine Schlabber Scripts, zum Beispiel
 ensure schlabber_core
-ensure schlabber_autohaus
+ensure schlabber_hud
+ensure schlabber_sit
 \`\`\`
 
-3. Server starten. In der Konsole steht dann zum Beispiel \`[schlabber_bridge] 1.2.0, framework: esx\`.
+4. Server starten. In der Konsole steht dann zum Beispiel \`[schlabber_bridge] 1.2.0, framework: esx\`. Steht da dein Framework, passt alles.
 
-!!> Die Scripts prüfen beim Start, ob schlabber_bridge läuft und ob ihr eigener Ordner noch so heißt wie geliefert. Sonst stoppen sie sich selbst.
+!> Die Bridge muss nicht ganz oben in der \`server.cfg\` stehen. Wichtig ist nur: nach dem Framework (es_extended, qb-core oder qbx_core) und vor dem ersten Schlabber Script. Startest du einen ganzen Ordner wie \`ensure [schlabber]\`, setz \`ensure schlabber_bridge\` trotzdem einzeln davor.
 
-!> Nach einem Update der Bridge einmal den ganzen Server neu starten, damit alle Scripts die neue Fassung laden.`, en: `## Why it exists
+## Bei QBCore oder Qbox
 
-Every one of our scripts needs schlabber_bridge. It detects your framework and the systems on your server, so not every script has to do that on its own. No Schlabber script starts without it.
+Statt \`es_extended\` startest du \`qb-core\` oder \`qbx_core\`. Die Bridge erkennt das selbst. Schau nur in die [Konfiguration](#/bridge/konfiguration) bei \`BridgeConfig.BlackMoneyItem\` und \`BridgeConfig.Garage\`.
 
-You get it for free in the shop and automatically with every purchase. It shows up in [portal.cfx.re](https://portal.cfx.re) under Granted Assets.
+## Typische Fehler
+
+• Ordner heißt \`schlabber_bridge-main\` oder \`schlabber_bridge (1)\`: zurück auf \`schlabber_bridge\` umbenennen.
+• Ordner liegt doppelt drin, etwa \`schlabber_bridge/schlabber_bridge\`: die innere Ebene nach oben holen, die \`fxmanifest.lua\` muss direkt im Ordner liegen.
+• \`ensure schlabber_bridge\` steht unter einem Schlabber Script: nach oben schieben.
+• Ältere Scripts haben noch einen eigenen Ordner \`bridge\` mit \`framework.lua\` drin: das neue Update vom Script laden, dann ist er weg.
+
+!!> Die Scripts prüfen beim Start, ob schlabber_bridge läuft und ob ihr eigener Ordner noch so heißt wie geliefert. Sonst stoppen sie sich selbst und schreiben das in die Konsole.
+
+!> Nach einem Update der Bridge einmal den ganzen Server neu starten, nicht nur die Bridge. Sonst arbeiten die Scripts noch mit der alten Fassung.`, en: `## Why it exists
+
+Every one of our scripts needs schlabber_bridge. It detects your framework (ESX Legacy, QBCore or Qbox) and the systems on your server, like inventory, bank, notifications, keys and so on. The scripts simply ask the bridge instead of doing that on their own. No Schlabber script starts without it.
+
+The bridge is free and fully open. You can read and change every file.
+
+## Download
+
+1. Get the bridge for free in our shop. When you buy a script it comes with it automatically.
+2. Log in on [portal.cfx.re](https://portal.cfx.re) with the Cfx account you bought with.
+3. Under **Granted Assets** you find \`schlabber_bridge\`. Download it and unpack the ZIP.
 
 ## Install
 
-1. Put the folder \`schlabber_bridge\` into \`resources\`. Keep its name.
-2. Add it to \`server.cfg\` **before** every Schlabber script:
+1. Put the folder \`schlabber_bridge\` into your \`resources\` folder. A subfolder like \`[schlabber]\` is fine too.
+2. Keep the folder name. It has to be exactly \`schlabber_bridge\`.
+3. In your \`server.cfg\` start the bridge **after** your framework and **before** your Schlabber scripts. After that you can start any Schlabber script you own, whichever and in any order:
 
 \`\`\`cfg
+ensure oxmysql
+ensure es_extended
+
 ensure schlabber_bridge
+
+# then your Schlabber scripts, for example
 ensure schlabber_core
-ensure schlabber_autohaus
+ensure schlabber_hud
+ensure schlabber_sit
 \`\`\`
 
-3. Start the server. The console then shows something like \`[schlabber_bridge] 1.2.0, framework: esx\`.
+4. Start the server. The console then shows something like \`[schlabber_bridge] 1.2.0, framework: esx\`. If it names your framework, you are good.
 
-!!> On start the scripts check that schlabber_bridge is running and that their own folder still has its original name. Otherwise they stop themselves.
+!> The bridge does not have to be at the very top of your \`server.cfg\`. It only has to come after your framework (es_extended, qb-core or qbx_core) and before the first Schlabber script. If you start a whole folder like \`ensure [schlabber]\`, still put \`ensure schlabber_bridge\` on its own line above it.
 
-!> After a bridge update restart the whole server once, so every script loads the new version.` },
+## With QBCore or Qbox
+
+Start \`qb-core\` or \`qbx_core\` instead of \`es_extended\`. The bridge detects it on its own. Just check \`BridgeConfig.BlackMoneyItem\` and \`BridgeConfig.Garage\` in the [configuration](#/bridge/konfiguration).
+
+## Common mistakes
+
+• Folder is called \`schlabber_bridge-main\` or \`schlabber_bridge (1)\`: rename it back to \`schlabber_bridge\`.
+• Folder is nested, like \`schlabber_bridge/schlabber_bridge\`: move the inner one up, the \`fxmanifest.lua\` has to sit directly in the folder.
+• \`ensure schlabber_bridge\` sits below a Schlabber script: move it up.
+• Older scripts still have their own \`bridge\` folder with a \`framework.lua\` inside: download the new update of that script, then it is gone.
+
+!!> On start the scripts check that schlabber_bridge is running and that their own folder still has its original name. Otherwise they stop themselves and say so in the console.
+
+!> After a bridge update restart the whole server once, not just the bridge. Otherwise the scripts keep working with the old version.` },
     { id: 'konfiguration', title: 'Konfiguration', titleEn: 'Configuration', md: `## config.lua
 
 Alles für alle Scripts steht in \`schlabber_bridge/config.lua\`. Meist reicht \`'auto'\`, dann sucht die Bridge selbst, was läuft. Wählt ein Script in seiner eigenen \`config.lua\` etwas anderes, gilt das für dieses Script.
@@ -457,8 +509,44 @@ If your pause menu supports custom actions, add one that runs \`aduty\`, and a b
       noteDe: 'Bei roadphone lässt sich die Handynummer im Menü ändern, bei lb-phone nur ansehen. Bans aus esx_adminmenu werden beim ersten Start übernommen, Bans aus txAdmin beim Verbinden geprüft.',
       noteEn: 'With roadphone the phone number can be changed in the menu, with lb-phone only viewed. Bans from esx_adminmenu are taken over on the first start, txAdmin bans are checked on connect.' },
     dealer: { req: ['es', 'sql', 'oxinv', 'one', 'core'], art: '6116', sys: ['notify', 'target'], extra: [['robberies_creator', 'Beute aus Raubüberfällen', 'Loot from robberies']] },
+    bridge: { req: [], sys: [] },
     sit: { req: ['es', 'sql'], sys: ['notify', 'target'], extra: [['mHud', 'Hinweise (Config.Hints)', 'Hints (Config.Hints)'], ['okokTextUI', 'Hinweise', 'Hints'], ['cd_drawtextui', 'Hinweise', 'Hints'], ['jg-textui', 'Hinweise', 'Hints'], ['esx_textui', 'Hinweise', 'Hints']] }
   };
+
+  // schlabber_bridge: eigene Liste, Werte wie in BridgeConfig
+  const BR = [
+    ['Inventory', 'Inventar', 'Inventory', ['ox_inventory', 'qb-inventory', 'qs-inventory', 'codem-inventory', 'core_inventory', 'origen_inventory', 'tgiann-inventory', 'esx_inventory|esx']],
+    ['Money', 'Firmenkassen', 'Society accounts', ['codem-bank', 'Renewed-Banking', 'okokBanking', 'qs-banking', 'wasabi_banking', 'tgg-banking', 'fd_banking', 'kartik-banking', 'tgiann-bank', 'qb-banking', 'esx_addonaccount|esx']],
+    ['Billing', 'Rechnungen', 'Billing', ['codem-billing', 'okokBilling', 'billing_ui', 'cs_billing']],
+    ['Fuel', 'Tank', 'Fuel', ['x-fuel', 'LegacyFuel', 'ox_fuel', 'cdn-fuel', 'ps-fuel', 'okokGasStation', 'qs-fuelstations']],
+    ['Keys', 'Fahrzeugschlüssel', 'Vehicle keys', ['Renewed-Vehiclekeys', 'qs-vehiclekeys', 'wasabi_carlock', 'MrNewbVehicleKeys', 'jg-vehiclekeys', 'qb-vehiclekeys', 'cd_garage', 'okokGarage']],
+    ['Notify', 'Meldungen', 'Notifications', ['schlabber_hud', 'esx_notify|esx', 'ox_lib', 'okokNotify', 'mythic_notify', 'pNotify', 't-notify', 'wasabi_notify', 'lation_ui', 'brutal_notify', 'r_notify']],
+    ['TextUI', 'Tastenhinweise', 'Key hints', ['schlabber_hud', 'esx_textui|esx', 'qb-core|qb', 'okokTextUI', 'cd_drawtextui', 'jg-textui', 'lation_ui', 'ox_lib']],
+    [null, 'Tot oder bewusstlos', 'Dead or knocked out', ['visn_are', 'wasabi_ambulance_v2', 'wasabi_ambulance', 'osp_ambulance', 'ars_ambulancejob']]
+  ];
+  function integBridge(en) {
+    let o = `<div class="integ-key"><div><b>${status(true, en)}</b><p>${en ? 'Running on our test server, verified without code changes' : 'Läuft auf unserem Testserver, geprüft und ohne Anpassung'}</p></div><div><b>${status(false, en)}</b><p>${en ? 'Supported by the bridge, but not tested by us' : 'Wird über die Bridge unterstützt, aber nicht bei uns getestet'}</p></div></div>\n\n`;
+    o += `## Framework\n\n` + (en ? 'One of these has to run, and it has to start before the bridge.' : 'Eins davon muss laufen und vor der Bridge starten.') + '\n\n';
+    o += table(['Script', 'Status', en ? 'Notes' : 'Hinweis'], [
+      ['es_extended', 'ESX Legacy', 'ESX Legacy'], ['qb-core', 'QBCore', 'QBCore'], ['qbx_core', 'Qbox', 'Qbox']
+    ].map(r => [`<code>${r[0]}</code>`, status(TESTED.includes(r[0]), en), `<code>BridgeConfig.Framework = '${r[0] === 'es_extended' ? 'esx' : r[0] === 'qb-core' ? 'qbcore' : 'qbox'}'</code>`])) + '\n\n';
+    o += `## ${en ? 'Schlabber scripts' : 'Schlabber Scripts'}\n\n` + (en
+      ? 'After the bridge you can start any Schlabber script, whichever you own and in any order. Every one of them uses the bridge, the free ones too.'
+      : 'Nach der Bridge startest du jedes Schlabber Script, das du hast, egal welches und in welcher Reihenfolge. Alle nutzen die Bridge, auch die kostenlosen.') + '\n\n';
+    o += (en ? 'With `auto` the bridge finds these on its own. If several are running, set yours as shown in the notes.'
+             : 'Mit `auto` findet die Bridge sie von selbst. Laufen mehrere, stellst du deins so ein, wie es im Hinweis steht.') + '\n\n';
+    BR.forEach(([key, de, enT, list]) => {
+      o += `## ${en ? enT : de}\n\n`;
+      o += table(['Script', 'Status', en ? 'Notes' : 'Hinweis'], list.map(n => {
+        const [res, val] = n.split('|');
+        const hint = key ? `<code>BridgeConfig.${key} = '${esc(val || res)}'</code>` : (en ? 'Detected automatically' : 'Wird automatisch erkannt');
+        return [`<code>${esc(res)}</code>`, status(TESTED.includes(res) && res !== 'ox_lib', en), hint];
+      })) + '\n\n';
+    });
+    o += '!> ' + (en ? 'Your system is missing? Add it yourself at `Systems.custom` in `systems.lua`, or open a ticket in our Discord. We often add it within a few days.'
+                     : 'Dein System fehlt? Trag es selbst in der `systems.lua` bei `Systems.custom` ein oder mach ein Ticket in unserem Discord auf. Oft bauen wir es in ein paar Tagen ein.');
+    return o;
+  }
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   // Wert für die Config je Eintrag
@@ -489,6 +577,7 @@ If your pause menu supports custom actions, add one that runs \`aduty\`, and a b
   }
 
   function integ(id, lang) {
+    if (id === 'bridge') return integBridge(lang === 'en');
     const x = X[id], en = lang === 'en';
     let o = `<div class="integ-key"><div><b>${status(true, en)}</b><p>${en ? 'Running on our test server, verified without code changes' : 'Läuft auf unserem Testserver, geprüft und ohne Anpassung'}</p></div><div><b>${status(false, en)}</b><p>${en ? 'Supported by the bridge, but not tested by us' : 'Wird über die Bridge unterstützt, aber nicht bei uns getestet'}</p></div></div>\n\n`;
     o += `## ${en ? 'Requirements' : 'Voraussetzungen'}\n\n`;
@@ -569,6 +658,17 @@ If your pause menu supports custom actions, add one that runs \`aduty\`, and a b
   };
 
   const T = {
+    bridge: [
+      { de: ['Alle Schlabber Scripts stoppen direkt nach dem Start', 'Die Bridge läuft nicht oder startet zu spät. \`ensure schlabber_bridge\` in der \`server.cfg\` nach dem Framework und vor allen Schlabber Scripts eintragen.'],
+        en: ['Every Schlabber script stops right after starting', 'The bridge is not running or starts too late. Put \`ensure schlabber_bridge\` into \`server.cfg\` after your framework and before every Schlabber script.'] },
+      { de: ['In der Konsole steht „framework: none“', 'Dein Framework startet nach der Bridge oder heißt anders. es_extended, qb-core oder qbx_core muss **vor** der Bridge stehen. Hat dein Framework einen anderen Ordnernamen, stell \`BridgeConfig.Framework\` fest ein.'],
+        en: ['The console says “framework: none”', 'Your framework starts after the bridge or has another name. es_extended, qb-core or qbx_core has to come **before** the bridge. If your framework folder has another name, set \`BridgeConfig.Framework\` by hand.'] },
+      { de: ['„Couldn\'t find resource schlabber_bridge“', 'Der Ordner heißt anders oder liegt eine Ebene zu tief. Die \`fxmanifest.lua\` muss direkt in \`schlabber_bridge\` liegen.'],
+        en: ['“Couldn\'t find resource schlabber_bridge”', 'The folder has another name or sits one level too deep. The \`fxmanifest.lua\` has to be directly inside \`schlabber_bridge\`.'] },
+      { de: ['Ein Script nimmt das falsche Inventar oder die falsche Bank', 'Laufen mehrere Systeme gleichzeitig, nimmt \`auto\` das erste. Stell dein System in der \`config.lua\` der Bridge fest ein, siehe [Integrationen](#/bridge/integrationen).'],
+        en: ['A script uses the wrong inventory or bank', 'If several systems run at the same time, \`auto\` takes the first one. Set yours by hand in the bridge \`config.lua\`, see [Integrations](#/bridge/integrationen).'] },
+      { de: ['Nach einem Update der Bridge spinnen die Scripts', 'Einmal den ganzen Server neu starten. Ein \`restart schlabber_bridge\` allein reicht nicht, die Scripts haben die alte Fassung noch geladen.'],
+        en: ['Scripts act up after a bridge update', 'Restart the whole server once. A \`restart schlabber_bridge\` alone is not enough, the scripts still hold the old version.'] }],
     core: [ART(5181), PERM('/schlabber'), HOOK, UI,
       { de: ['Ein Script taucht im Panel nicht auf', 'Das Script muss **nach** schlabber_core starten. Steht es davor, einmal das Script neu starten oder die Reihenfolge in der `server.cfg` tauschen.'],
         en: ['A script does not show in the panel', 'The script has to start **after** schlabber_core. If it starts before, restart the script once or swap the order in `server.cfg`.'] }],
@@ -646,7 +746,7 @@ If your pause menu supports custom actions, add one that runs \`aduty\`, and a b
   function trouble(id, lang) {
     const list = (T[id] || []).slice();
     const x = X[id];
-    const common = x && !x.standalone ? COMMON[lang] : COMMON[lang].slice(0, 3);
+    const common = id === 'bridge' ? [] : x && !x.standalone ? COMMON[lang] : COMMON[lang].slice(0, 3);
     const rows = common.concat(list.map(e => e[lang]));
     let o = (lang === 'en' ? 'The most common problems and how to fix them. Always look at the server console first, the first red line usually says what is wrong.'
                           : 'Die häufigsten Probleme und wie du sie löst. Schau immer zuerst in die Serverkonsole, die erste rote Zeile sagt meist schon, was fehlt.') + '\n\n';
